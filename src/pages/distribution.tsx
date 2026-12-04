@@ -81,7 +81,7 @@ export default function DistributionPage() {
     const tooltipContent = hasOccurrence
       ? `<div class="text-xs">
           <div class="font-semibold text-slate-900">${stateName} (${uf})</div>
-          <div class="text-[11px] text-slate-600 mt-0.5">${count} ${count === 1 ? "ocorrência" : "ocorrências"}</div>
+          <div class="text-[11px] text-slate-600 mt-0.5">${t("distribution_page.occurrences", { count })}</div>
         </div>`
       : `<div class="text-xs font-semibold text-slate-900">${stateName} (${uf})</div>`;
 
@@ -158,9 +158,7 @@ export default function DistributionPage() {
         {/* Cenário 3: Aviso quando não há registros na categoria selecionada */}
         {!isLoading && !isError && !hasOccurrences && (
           <div className="pointer-events-none absolute top-4 left-1/2 -translate-x-1/2 z-[400] rounded-lg bg-white/95 px-4 py-2.5 shadow-lg border border-neutral-200 text-sm font-medium text-neutral-700 backdrop-blur-sm">
-            {t("distribution_page.no_records", {
-              defaultValue: "Nenhum registro geográfico encontrado para esta categoria.",
-            })}
+            {t("distribution_page.no_records")}
           </div>
         )}
 
@@ -168,7 +166,7 @@ export default function DistributionPage() {
         {isLoading && (
           <div className="pointer-events-none absolute top-4 left-1/2 -translate-x-1/2 z-[400] flex items-center gap-2 rounded-lg bg-white/95 px-4 py-2 shadow-lg border border-neutral-200 text-xs text-neutral-600 backdrop-blur-sm">
             <Loader2 className="size-3.5 animate-spin text-primary" />
-            <span>{t("common.loading", { defaultValue: "Carregando dados..." })}</span>
+            <span>{t("common.loading")}</span>
           </div>
         )}
       </div>
@@ -185,7 +183,7 @@ export default function DistributionPage() {
         {isLoading ? (
           <div className="flex flex-1 items-center justify-center gap-2 text-sm text-neutral-600">
             <Loader2 className="size-4 animate-spin" />
-            {t("common.loading", { defaultValue: "Carregando" })}
+            {t("common.loading")}
           </div>
         ) : isError ? (
           <div className="px-5 py-6 text-sm text-red-600">{t("distribution_page.error")}</div>
