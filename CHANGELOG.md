@@ -1,3 +1,12 @@
+## [1.10.2](https://github.com/G2BC/BEM-portal/compare/v1.10.1...v1.10.2) (2026-12-04)
+
+
+### Bug Fixes
+
+* **BEM-69:** remove categorias P1 e P2 da legenda do mapa ([819df45](https://github.com/G2BC/BEM-portal/commit/819df459ce5d1fe84d964e07b73636f48687c483))
+* **portal:** atualiza tooltip e hover após carregar dados (BEM-69) ([1f569cc](https://github.com/G2BC/BEM-portal/commit/1f569cca4692ca9c49c98efb1c7a38280c1a8d54))
+* **portal:** traduz contagem de ocorrências no tooltip (BEM-69) ([1b91e1c](https://github.com/G2BC/BEM-portal/commit/1b91e1c4ae4c3ba4f558c085b6822d277bb1ac20))
+
 ## [1.10.1](https://github.com/G2BC/BEM-portal/compare/v1.10.0...v1.10.1) (2026-11-09)
 
 
