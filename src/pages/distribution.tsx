@@ -148,7 +148,7 @@ export default function DistributionPage() {
             attribution='&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>'
           />
           <GeoJSON
-            key={selectedClassification}
+            key={`${selectedClassification}-${data ? "ready" : "pending"}`}
             data={brazilStatesGeoJson}
             style={getFeatureStyle}
             onEachFeature={onEachFeature}
