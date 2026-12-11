@@ -1,5 +1,4 @@
 import { Button } from "@/components/ui/button";
-import { BRAZIL_STATE_NAMES } from "@/constants/brazil-states";
 import { X } from "lucide-react";
 import type { ReactNode } from "react";
 import { useTranslation } from "react-i18next";
@@ -7,6 +6,7 @@ import { Link } from "react-router";
 import { TAXON_RANK_KEYS } from "../constants";
 import type { DashboardFilterKey } from "../types";
 import type { HomeDashboardState } from "../useHomeDashboard";
+import { DownloadMenu } from "./download-menu";
 import { TaxonName } from "./taxon-name";
 
 type FilterBarProps = Pick<
@@ -18,6 +18,9 @@ type FilterBarProps = Pick<
   | "selectedCount"
   | "explore"
   | "habitatLabel"
+  | "countryLabel"
+  | "stateLabel"
+  | "downloadSpecies"
 >;
 
 export function FilterBar({
@@ -28,6 +31,9 @@ export function FilterBar({
   selectedCount,
   explore,
   habitatLabel,
+  countryLabel,
+  stateLabel,
+  downloadSpecies,
 }: FilterBarProps) {
   const { t } = useTranslation();
 
@@ -53,8 +59,10 @@ export function FilterBar({
           value: habitatLabel(filters.habitat ?? ""),
         });
       case "state":
-        return t("home.dashboard.filters.chip.state", {
-          value: BRAZIL_STATE_NAMES[filters.state ?? ""] ?? filters.state,
+        return t("home.dashboard.filters.chip.state", { value: stateLabel(filters.state ?? "") });
+      case "country":
+        return t("home.dashboard.filters.chip.country", {
+          value: countryLabel(filters.country ?? ""),
         });
       default:
         return t(`home.dashboard.filters.chip.${key}`, { value: filters[key] });
@@ -111,6 +119,21 @@ export function FilterBar({
       <span className="text-sm tabular-nums text-[#737373]" aria-live="polite">
         {t("home.dashboard.filters.selected", { count: selectedCount })}
       </span>
+
+      <DownloadMenu
+        tone="light"
+        label={t("home.dashboard.download.general")}
+        className="h-9"
+        scopes={[
+          { scope: "all", label: t("home.dashboard.download.scope_all") },
+          {
+            scope: "filtered",
+            label: t("home.dashboard.download.scope_filtered"),
+            disabled: activeFilters.length === 0 || selectedCount === 0,
+          },
+        ]}
+        onDownload={(format, scope) => downloadSpecies(format, scope)}
+      />
 
       {selectedCount > 0 ? (
         <Button asChild className="h-9 rounded-md px-4 font-semibold">

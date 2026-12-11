@@ -156,3 +156,39 @@ export function taxonNameText(
   if (name === UNKNOWN_TAXON) return translate("home.dashboard.unknown_taxon");
   return name;
 }
+
+/** A citation starting with the basionym author in parentheses marks a new combination. */
+export function isNewCombination(authors: string | null): boolean {
+  return !!authors && authors.trim().startsWith("(");
+}
+
+/** Number of species per key; a species with several keys counts once for each. */
+export function countBy<T>(
+  list: T[],
+  keyOf: (_item: T) => string | string[] | null | undefined
+): Map<string, number> {
+  const counts = new Map<string, number>();
+  for (const item of list) {
+    const keys = keyOf(item);
+    for (const key of Array.isArray(keys) ? keys : [keys]) {
+      if (key != null && key !== "") counts.set(key, (counts.get(key) ?? 0) + 1);
+    }
+  }
+  return counts;
+}
+
+/** Entries sorted by count, then name; the selected key is kept even outside the top n. */
+export function topEntries(
+  counts: Map<string, number>,
+  limit: number,
+  selected: string | null
+): { top: [string, number][]; rest: [string, number][] } {
+  const entries = [...counts.entries()].sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0]));
+  const top = entries.slice(0, limit);
+  if (selected != null && !top.some(([key]) => key === selected)) {
+    const extra = entries.find(([key]) => key === selected);
+    if (extra) top.push(extra);
+  }
+  const topKeys = new Set(top.map(([key]) => key));
+  return { top, rest: entries.filter(([key]) => !topKeys.has(key)) };
+}

@@ -13,7 +13,7 @@ import {
   SPECIES_DEPTH,
   TAXON_RANK_KEYS,
 } from "../constants";
-import type { TaxonNode } from "../types";
+import type { DownloadFormat, TableSpec, TaxonNode } from "../types";
 import { ChartTooltip } from "./chart-tooltip";
 import { useChartTooltip } from "./use-chart-tooltip";
 import { DashboardPanel } from "./dashboard-panel";
@@ -24,9 +24,12 @@ interface TaxonomyTreeProps {
   focus: TaxonNode | null;
   onSelect: (_path: string[] | null) => void;
   speciesHref: (_scientificName: string) => string;
+  filtered: boolean;
+  onDownloadTable: (_spec: TableSpec, _format: DownloadFormat) => void;
 }
 
 const ROW_HEIGHT = 26;
+const NARROW_WIDTH = 640;
 const SPECIES_RADIUS = 5;
 const LABEL_GAP = 8;
 const COLUMN_GAP = 28;
@@ -49,10 +52,15 @@ function textWidth(text: string, fontSize: number, fontWeight = 400): number {
  * by React). Shows the focus group, its siblings and its subgroups; ARIA tree with a
  * roving tabindex and arrow-key navigation.
  */
-export function TaxonomyTree({ focus, onSelect, speciesHref }: TaxonomyTreeProps) {
+export function TaxonomyTree({
+  focus,
+  onSelect,
+  speciesHref,
+  filtered,
+  onDownloadTable,
+}: TaxonomyTreeProps) {
   const { t, i18n } = useTranslation();
   const navigate = useNavigate();
-  const numberFormatter = useMemo(() => new Intl.NumberFormat(i18n.language), [i18n.language]);
   const percentFormatter = useMemo(
     () => new Intl.NumberFormat(i18n.language, { style: "percent", maximumFractionDigits: 1 }),
     [i18n.language]
@@ -61,7 +69,15 @@ export function TaxonomyTree({ focus, onSelect, speciesHref }: TaxonomyTreeProps
   const wrapperRef = useRef<HTMLDivElement>(null);
   const nodeRefs = useRef(new Map<string, SVGGElement>());
   const [width, setWidth] = useState(1024);
-  const [expanded, setExpanded] = useState(() => new Set(INITIAL_EXPANDED));
+  // On a phone the tree opens at the phyla only; it scrolls sideways as it grows.
+  const [expanded, setExpanded] = useState(
+    () =>
+      new Set(
+        typeof window !== "undefined" && window.innerWidth < NARROW_WIDTH
+          ? [ROOT_KEY]
+          : INITIAL_EXPANDED
+      )
+  );
   const [activeKey, setActiveKey] = useState(ROOT_KEY);
   const [pendingFocus, setPendingFocus] = useState<string | null>(null);
   const [lastFocusKey, setLastFocusKey] = useState(focus?.key ?? ROOT_KEY);
@@ -357,49 +373,34 @@ export function TaxonomyTree({ focus, onSelect, speciesHref }: TaxonomyTreeProps
     })),
   ];
 
-  const table = (
-    <table className="w-full border-collapse text-sm">
-      <caption className="sr-only">
-        {t("home.dashboard.taxonomy.table_caption", {
-          group: taxonNameText(focus.name, focus.depth, t),
-        })}
-      </caption>
-      <thead>
-        <tr>
-          <th className="border-b border-white/10 px-2 py-1.5 text-left">
-            {rankLabel(Math.min(focus.depth + 1, SPECIES_DEPTH))}
-          </th>
-          <th className="border-b border-white/10 px-2 py-1.5 text-right">
-            {t("home.dashboard.taxonomy.table_species")}
-          </th>
-          <th className="border-b border-white/10 px-2 py-1.5 text-right">
-            {t("home.dashboard.taxonomy.table_share")}
-          </th>
-        </tr>
-      </thead>
-      <tbody>
-        {focus.kids.map((kid) => (
-          <tr key={kid.key}>
-            <td className="border-b border-white/10 px-2 py-1.5">
-              <TaxonName name={kid.name} depth={kid.depth} />
-            </td>
-            <td className="border-b border-white/10 px-2 py-1.5 text-right tabular-nums">
-              {numberFormatter.format(kid.value)}
-            </td>
-            <td className="border-b border-white/10 px-2 py-1.5 text-right tabular-nums">
-              {percentFormatter.format(kid.value / focus.value)}
-            </td>
-          </tr>
-        ))}
-      </tbody>
-    </table>
-  );
+  const table: TableSpec = {
+    slug: "classificacao",
+    title: t("home.dashboard.taxonomy.table_caption", {
+      group: taxonNameText(focus.name, focus.depth, t),
+    }),
+    columns: [
+      {
+        key: "group",
+        label: rankLabel(Math.min(focus.depth + 1, SPECIES_DEPTH)),
+        italic: focus.depth + 1 >= GENUS_DEPTH,
+      },
+      { key: "species", label: t("home.dashboard.columns.species_count"), numeric: true },
+      { key: "percent", label: t("home.dashboard.columns.percent"), numeric: true },
+    ],
+    rows: focus.kids.map((kid) => ({
+      group: taxonNameText(kid.name, kid.depth, t),
+      species: kid.value,
+      percent: Math.round((kid.value / focus.value) * 1000) / 10,
+    })),
+  };
 
   return (
     <DashboardPanel
       title={t("home.dashboard.taxonomy.title")}
       description={t("home.dashboard.taxonomy.description")}
       table={table}
+      filtered={filtered}
+      onDownloadTable={onDownloadTable}
       extraHead={
         <nav
           aria-label={t("home.dashboard.taxonomy.crumbs_label")}

@@ -61,7 +61,7 @@
       },
       "dashboard": {
         "title": "Explore a diversidade do BEM",
-        "description": "Clique em um grupo da classificação para ver só as espécies dele. Os números e os gráficos passam a considerar apenas as espécies selecionadas.",
+        "description": "Clique em um grupo da classificação, um período, um autor, uma categoria BEM, um estado, um país ou um ambiente. Os números e todos os gráficos passam a considerar apenas as espécies selecionadas.",
         "loading": "Carregando os dados do painel…",
         "error": "Não foi possível carregar os dados do painel.",
         "retry": "Tentar novamente",
@@ -82,7 +82,7 @@
         },
         "filters": {
           "label": "Filtros ativos",
-          "hint": "Nenhum filtro ativo. Clique em um grupo da classificação para filtrar.",
+          "hint": "Nenhum filtro ativo. Clique em qualquer elemento dos gráficos para filtrar.",
           "remove": "Remover filtro:",
           "clear": "Limpar filtros",
           "selected_one": "{{count}} espécie selecionada",
@@ -147,9 +147,130 @@
           "brazilian_type": "Material-tipo do nome aceito coletado no Brasil (T)",
           "brazilian_type_synonym": "Sinônimo com material-tipo coletado no Brasil (TS)",
           "open_species": "Enter abre a página da espécie",
-          "table_caption": "Subgrupos de {{group}}",
-          "table_species": "Espécies",
-          "table_share": "%"
+          "table_caption": "Subgrupos de {{group}}"
+        },
+        "empty_selection": "Nenhuma espécie com essa combinação de filtros.",
+        "columns": {
+          "species": "Espécie",
+          "authors": "Autores",
+          "bem": "Categoria BEM",
+          "species_count": "Espécies",
+          "percent": "%"
+        },
+        "download": {
+          "table": "Baixar",
+          "general": "Baixar dados",
+          "csv": "CSV (planilha)",
+          "json": "JSON",
+          "scope_all": "Todas as espécies",
+          "scope_filtered": "Espécies filtradas",
+          "scope_current_all": "Tabela com todas as espécies",
+          "scope_current_filtered": "Tabela com os filtros ativos",
+          "species_title": "Espécies do BEM",
+          "fields": {
+            "scientific_name": "Nome científico",
+            "authors": "Autores",
+            "year": "Ano do nome aceito",
+            "name_type": "Nome original ou nova combinação",
+            "bem": "Categoria BEM",
+            "phylum": "Filo",
+            "class_name": "Classe",
+            "order": "Ordem",
+            "family": "Família",
+            "genus": "Gênero",
+            "type_country": "País do material-tipo",
+            "brazilian_type": "Tipo brasileiro do nome aceito (T)",
+            "brazilian_type_synonym": "Sinônimo com tipo brasileiro (TS)",
+            "states": "Estados",
+            "habitats": "Ambientes"
+          },
+          "meta": {
+            "title": "Conteúdo",
+            "source": "Fonte",
+            "source_name": "BEM — Brazilian Edible Mushrooms",
+            "exported_at": "Exportado em",
+            "data_generated_at": "Dados gerados em",
+            "filters": "Filtros aplicados",
+            "no_filters": "nenhum (todas as espécies)",
+            "total_records": "Registros",
+            "citation": "Como citar",
+            "cite_bem": "BEM — Brazilian Edible Mushrooms. Disponível em {{url}}. Acesso em {{date}}.",
+            "cite_article": "Drewinski et al. (2024). Over 400 food resources from Brazil. IMA Fungus 15:40.",
+            "license": "Licença",
+            "license_pending": "a definir pela coordenação do projeto",
+            "notes": "Observação",
+            "note_scope": "Somente espécies publicadas no BEM, exceto as venenosas (P1 e P2). Nomes populares não incluídos, pois aguardam revisão da curadoria.",
+            "note_not_safety": "As categorias BEM resumem a classificação científica de Drewinski et al. (2024). Elas não servem para identificar cogumelos na natureza nem para decidir se um cogumelo pode ser consumido."
+          }
+        },
+        "swarm": {
+          "title": "Quando cada espécie recebeu seu nome atual",
+          "description": "Cada ponto é uma espécie, no ano de publicação do nome aceito (não é o ano da descoberta). Arraste sobre o gráfico ou use os campos de ano para escolher um período; clique em um ponto para abrir a espécie.",
+          "color_by": "Colorir pontos por",
+          "modes": {
+            "bem": "Categoria BEM",
+            "type": "Material-tipo brasileiro",
+            "combination": "Nome original ou nova combinação"
+          },
+          "period": "Período",
+          "to": "a",
+          "year_from": "Ano inicial",
+          "year_to": "Ano final",
+          "apply": "Aplicar período",
+          "legend": {
+            "type_t": "Tipo do nome aceito no Brasil (T)",
+            "type_ts": "Sinônimo com tipo brasileiro (TS)",
+            "type_other": "Demais espécies",
+            "original": "Nome original",
+            "new_combination": "Nova combinação"
+          },
+          "chart_label_one": "Gráfico de pontos: {{count}} espécie pelo ano de publicação do nome aceito. A tabela traz os valores.",
+          "chart_label_other": "Gráfico de pontos: {{count}} espécies pelo ano de publicação do nome aceito. A tabela traz os valores.",
+          "outside_filters": "Fora dos filtros atuais",
+          "column_year": "Ano do nome aceito",
+          "column_type": "Tipo brasileiro",
+          "column_name_type": "Nome",
+          "without_year_one": "{{count}} espécie sem ano de publicação registrado não aparece no gráfico.",
+          "without_year_other": "{{count}} espécies sem ano de publicação registrado não aparecem no gráfico."
+        },
+        "authors": {
+          "title": "Quem publicou os nomes atuais",
+          "description": "Autores da combinação atual, citados como na base. Clique para filtrar.",
+          "column_author": "Autor da combinação atual",
+          "list_label": "Autores da combinação atual. Cada autor é um botão de filtro."
+        },
+        "bem": {
+          "title": "Espécies por categoria BEM",
+          "description": "Cada quadrado é uma espécie, na ordem BEM1 a BEM10. Selecione uma categoria na legenda para filtrar.",
+          "column_category": "Categoria",
+          "legend_label": "Categorias BEM. Cada categoria é um botão de filtro.",
+          "chart_label_one": "Gráfico de quadrados: {{count}} espécie por categoria BEM. A legenda e a tabela trazem os valores.",
+          "chart_label_other": "Gráfico de quadrados: {{count}} espécies por categoria BEM. A legenda e a tabela trazem os valores."
+        },
+        "states": {
+          "title": "Espécies por estado",
+          "description": "Número de espécies com registro em cada estado. Clique em um estado para filtrar.",
+          "column_state": "Estado",
+          "column_uf": "UF",
+          "list_label": "Mapa em quadrados dos estados. Cada estado é um botão de filtro.",
+          "selected_legend": "Estado selecionado"
+        },
+        "type_country": {
+          "title": "De onde vem o material-tipo",
+          "description": "País de coleta do material-tipo do nome. O Brasil aparece em destaque. Clique em um país para filtrar.",
+          "column_country": "País",
+          "list_label": "Países de coleta do material-tipo. Cada país é um botão de filtro.",
+          "others_one": "Outro {{count}} país",
+          "others_other": "Outros {{count}} países",
+          "no_data": "O país de coleta do material-tipo ainda não foi carregado na base.",
+          "count_t": "com material-tipo do nome aceito coletado no Brasil (T)",
+          "count_ts": "com um sinônimo de material-tipo coletado no Brasil (TS)"
+        },
+        "habitats": {
+          "title": "Ambientes de ocorrência",
+          "description": "Biomas e ambientes associados às espécies na base. Clique em um ambiente para filtrar.",
+          "column_habitat": "Ambiente",
+          "list_label": "Ambientes. Cada ambiente é um botão de filtro."
         }
       }
     },

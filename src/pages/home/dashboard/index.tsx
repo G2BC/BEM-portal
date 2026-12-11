@@ -1,7 +1,13 @@
 import { Button } from "@/components/ui/button";
 import { Loader2 } from "lucide-react";
 import { useTranslation } from "react-i18next";
+import { AuthorsPanel } from "./components/authors-panel";
+import { BemWaffle } from "./components/bem-waffle";
 import { FilterBar } from "./components/filter-bar";
+import { HabitatsPanel } from "./components/habitats-panel";
+import { StateTiles } from "./components/state-tiles";
+import { TypeCountryPanel } from "./components/type-country-panel";
+import { YearSwarm } from "./components/year-swarm";
 import { KpiBand } from "./components/kpi-band";
 import { TaxonomyTree } from "./components/taxonomy-tree";
 import { useHomeDashboard } from "./useHomeDashboard";
@@ -40,12 +46,27 @@ export default function HomeDashboard() {
           selectedCount={dashboard.selectedCount}
           explore={dashboard.explore}
           habitatLabel={dashboard.habitatLabel}
+          countryLabel={dashboard.countryLabel}
+          stateLabel={dashboard.stateLabel}
+          downloadSpecies={dashboard.downloadSpecies}
         />
-        <TaxonomyTree
-          focus={dashboard.taxonomy.focus}
-          onSelect={(path) => dashboard.setFilter("taxon", path)}
-          speciesHref={dashboard.speciesHref}
-        />
+        <div className="grid gap-6">
+          <TaxonomyTree
+            focus={dashboard.taxonomy.focus}
+            onSelect={(path) => dashboard.setFilter("taxon", path)}
+            speciesHref={dashboard.speciesHref}
+            filtered={dashboard.activeFilters.length > 0}
+            onDownloadTable={dashboard.downloadTable}
+          />
+          <YearSwarm {...dashboard} />
+          <div className="grid gap-6 lg:grid-cols-2">
+            <AuthorsPanel {...dashboard} />
+            <BemWaffle {...dashboard} />
+            <StateTiles {...dashboard} />
+            <TypeCountryPanel {...dashboard} />
+            <HabitatsPanel {...dashboard} className="lg:col-span-2" />
+          </div>
+        </div>
       </>
     );
   }

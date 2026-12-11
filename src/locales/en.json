@@ -61,7 +61,7 @@
       },
       "dashboard": {
         "title": "Explore BEM's diversity",
-        "description": "Click a group of the classification to see only its species. The figures and charts then consider only the selected species.",
+        "description": "Click a group of the classification, a period, an author, a BEM category, a state, a country or a habitat. The figures and every chart then consider only the selected species.",
         "loading": "Loading the dashboard data…",
         "error": "The dashboard data could not be loaded.",
         "retry": "Try again",
@@ -82,7 +82,7 @@
         },
         "filters": {
           "label": "Active filters",
-          "hint": "No active filters. Click a group of the classification to filter.",
+          "hint": "No active filters. Click any element of the charts to filter.",
           "remove": "Remove filter:",
           "clear": "Clear filters",
           "selected_one": "{{count}} species selected",
@@ -147,9 +147,130 @@
           "brazilian_type": "Type material of the accepted name collected in Brazil (T)",
           "brazilian_type_synonym": "Synonym with type material collected in Brazil (TS)",
           "open_species": "Enter opens the species page",
-          "table_caption": "Subgroups of {{group}}",
-          "table_species": "Species",
-          "table_share": "%"
+          "table_caption": "Subgroups of {{group}}"
+        },
+        "empty_selection": "No species match this combination of filters.",
+        "columns": {
+          "species": "Species",
+          "authors": "Authors",
+          "bem": "BEM category",
+          "species_count": "Species",
+          "percent": "%"
+        },
+        "download": {
+          "table": "Download",
+          "general": "Download data",
+          "csv": "CSV (spreadsheet)",
+          "json": "JSON",
+          "scope_all": "All species",
+          "scope_filtered": "Filtered species",
+          "scope_current_all": "Table with all species",
+          "scope_current_filtered": "Table with the active filters",
+          "species_title": "BEM species",
+          "fields": {
+            "scientific_name": "Scientific name",
+            "authors": "Authors",
+            "year": "Year of the accepted name",
+            "name_type": "Original name or new combination",
+            "bem": "BEM category",
+            "phylum": "Phylum",
+            "class_name": "Class",
+            "order": "Order",
+            "family": "Family",
+            "genus": "Genus",
+            "type_country": "Type material country",
+            "brazilian_type": "Brazilian type of the accepted name (T)",
+            "brazilian_type_synonym": "Synonym with Brazilian type (TS)",
+            "states": "States",
+            "habitats": "Habitats"
+          },
+          "meta": {
+            "title": "Contents",
+            "source": "Source",
+            "source_name": "BEM — Brazilian Edible Mushrooms",
+            "exported_at": "Exported at",
+            "data_generated_at": "Data generated at",
+            "filters": "Filters applied",
+            "no_filters": "none (all species)",
+            "total_records": "Records",
+            "citation": "How to cite",
+            "cite_bem": "BEM — Brazilian Edible Mushrooms. Available at {{url}}. Accessed on {{date}}.",
+            "cite_article": "Drewinski et al. (2024). Over 400 food resources from Brazil. IMA Fungus 15:40.",
+            "license": "Licence",
+            "license_pending": "to be defined by the project coordination",
+            "notes": "Note",
+            "note_scope": "Only species published in BEM, except the poisonous ones (P1 and P2). Common names are not included, as they await curation.",
+            "note_not_safety": "The BEM categories summarise the scientific classification of Drewinski et al. (2024). They are not a means to identify mushrooms in the wild or to decide whether a mushroom can be eaten."
+          }
+        },
+        "swarm": {
+          "title": "When each species received its current name",
+          "description": "Each dot is a species, in the year its accepted name was published (not the year it was discovered). Drag over the chart or use the year fields to choose a period; click a dot to open the species.",
+          "color_by": "Colour dots by",
+          "modes": {
+            "bem": "BEM category",
+            "type": "Brazilian type material",
+            "combination": "Original name or new combination"
+          },
+          "period": "Period",
+          "to": "to",
+          "year_from": "From year",
+          "year_to": "To year",
+          "apply": "Apply period",
+          "legend": {
+            "type_t": "Type of the accepted name in Brazil (T)",
+            "type_ts": "Synonym with Brazilian type (TS)",
+            "type_other": "Other species",
+            "original": "Original name",
+            "new_combination": "New combination"
+          },
+          "chart_label_one": "Dot chart: {{count}} species by publication year of the accepted name. The table has the values.",
+          "chart_label_other": "Dot chart: {{count}} species by publication year of the accepted name. The table has the values.",
+          "outside_filters": "Outside the current filters",
+          "column_year": "Year of the accepted name",
+          "column_type": "Brazilian type",
+          "column_name_type": "Name",
+          "without_year_one": "{{count}} species without a recorded publication year is not shown in the chart.",
+          "without_year_other": "{{count}} species without a recorded publication year are not shown in the chart."
+        },
+        "authors": {
+          "title": "Who published the current names",
+          "description": "Authors of the current combination, cited as in the database. Click to filter.",
+          "column_author": "Author of the current combination",
+          "list_label": "Authors of the current combination. Each author is a filter button."
+        },
+        "bem": {
+          "title": "Species by BEM category",
+          "description": "Each square is a species, in order from BEM1 to BEM10. Select a category in the legend to filter.",
+          "column_category": "Category",
+          "legend_label": "BEM categories. Each category is a filter button.",
+          "chart_label_one": "Square chart: {{count}} species by BEM category. The legend and the table have the values.",
+          "chart_label_other": "Square chart: {{count}} species by BEM category. The legend and the table have the values."
+        },
+        "states": {
+          "title": "Species by state",
+          "description": "Number of species recorded in each state. Click a state to filter.",
+          "column_state": "State",
+          "column_uf": "Code",
+          "list_label": "Tile map of the states. Each state is a filter button.",
+          "selected_legend": "Selected state"
+        },
+        "type_country": {
+          "title": "Where the type material comes from",
+          "description": "Country where the type material of the name was collected. Brazil is highlighted. Click a country to filter.",
+          "column_country": "Country",
+          "list_label": "Countries where the type material was collected. Each country is a filter button.",
+          "others_one": "{{count}} other country",
+          "others_other": "{{count}} other countries",
+          "no_data": "The country of the type material has not been loaded into the database yet.",
+          "count_t": "with type material of the accepted name collected in Brazil (T)",
+          "count_ts": "with a synonym whose type material was collected in Brazil (TS)"
+        },
+        "habitats": {
+          "title": "Habitats",
+          "description": "Biomes and habitats associated with the species in the database. Click a habitat to filter.",
+          "column_habitat": "Habitat",
+          "list_label": "Habitats. Each habitat is a filter button."
         }
       }
     },
