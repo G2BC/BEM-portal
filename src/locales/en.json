@@ -58,6 +58,99 @@
         "description": "Explore species, records, and scientific information about Brazilian edible mushrooms",
         "cta": "Explore species",
         "secondary_cta": "View distribution map"
+      },
+      "dashboard": {
+        "title": "Explore BEM's diversity",
+        "description": "Click a group of the classification to see only its species. The figures and charts then consider only the selected species.",
+        "loading": "Loading the dashboard data…",
+        "error": "The dashboard data could not be loaded.",
+        "retry": "Try again",
+        "empty": "There are no published species to show yet.",
+        "note": "The BEM categories summarise the scientific classification of Drewinski et al. (2024). They are not a means to identify mushrooms in the wild or to decide whether a mushroom can be eaten.",
+        "kpis": {
+          "label": "Figures for the selected species",
+          "species": "Species",
+          "species_tip": "Species published in BEM, except the poisonous ones (P1 and P2), within the active filters.",
+          "genera": "Genera",
+          "genera_tip": "Distinct genera among the selected species.",
+          "families": "Families",
+          "families_tip": "Distinct families among the selected species.",
+          "brazilian_type": "Brazilian Type Species",
+          "brazilian_type_tip": "Species whose type material of the accepted name (T) or of a synonym (TS) was collected in Brazil.",
+          "observations": "Observations",
+          "observations_tip": "Records in Brazil for all species in the dashboard. This figure does not change with the filters."
+        },
+        "filters": {
+          "label": "Active filters",
+          "hint": "No active filters. Click a group of the classification to filter.",
+          "remove": "Remove filter:",
+          "clear": "Clear filters",
+          "selected_one": "{{count}} species selected",
+          "selected_other": "{{count}} species selected",
+          "explore": "View in Explore",
+          "not_carried": "Not carried over to Explore, which does not filter by {{list}}.",
+          "chip": {
+            "years": "Name published between {{from}} and {{to}}",
+            "author": "Author: {{value}}",
+            "country": "Type country: {{value}}",
+            "bem": "Category: {{value}}",
+            "habitat": "Habitat: {{value}}",
+            "state": "State: {{value}}"
+          },
+          "names": {
+            "taxon": "group above genus",
+            "years": "period",
+            "author": "author",
+            "country": "type country",
+            "habitat": "habitat"
+          }
+        },
+        "ranks": {
+          "root": "All fungi",
+          "root_short": "All",
+          "phylum": "Phylum",
+          "class": "Class",
+          "order": "Order",
+          "family": "Family",
+          "genus": "Genus",
+          "species": "Species"
+        },
+        "rank_count": {
+          "phylum_one": "{{count}} phylum",
+          "phylum_other": "{{count}} phyla",
+          "class_one": "{{count}} class",
+          "class_other": "{{count}} classes",
+          "order_one": "{{count}} order",
+          "order_other": "{{count}} orders",
+          "family_one": "{{count}} family",
+          "family_other": "{{count}} families",
+          "genus_one": "{{count}} genus",
+          "genus_other": "{{count}} genera",
+          "species_one": "{{count}} species",
+          "species_other": "{{count}} species"
+        },
+        "unknown_taxon": "No information",
+        "panel": {
+          "show_table": "View table",
+          "show_chart": "View chart"
+        },
+        "taxonomy": {
+          "title": "Taxonomic classification",
+          "description": "Each dot is a group of the classification, sized by its number of species; species are shown in the colour of their BEM category. Click a group to open it and filter; click it again to go back. With the keyboard: arrows to move, right arrow to open a subgroup, Enter to filter. The classification organises names and does not represent evolutionary relationships.",
+          "tree_label": "Taxonomic classification tree",
+          "crumbs_label": "Classification level",
+          "empty": "No species of this group match the other active filters.",
+          "share": "{{percent}} of {{group}}",
+          "more_one": "and {{count}} more",
+          "more_other": "and {{count}} more",
+          "category": "Category {{bem}}",
+          "brazilian_type": "Type material of the accepted name collected in Brazil (T)",
+          "brazilian_type_synonym": "Synonym with type material collected in Brazil (TS)",
+          "open_species": "Enter opens the species page",
+          "table_caption": "Subgroups of {{group}}",
+          "table_species": "Species",
+          "table_share": "%"
+        }
       }
     },
     "distribution_page": {

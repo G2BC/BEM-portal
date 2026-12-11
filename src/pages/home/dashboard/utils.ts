@@ -1,0 +1,158 @@
+import type { IDashboardSpecies } from "@/api/species";
+import { GENUS_DEPTH, ROOT_KEY, TAXON_RANK_FIELDS, UNKNOWN_TAXON } from "./constants";
+import type { DashboardFilterKey, DashboardFilters, TaxonNode } from "./types";
+
+/**
+ * Author of the current combination, as stored: for "(Berk.) Pegler" it is "Pegler";
+ * for a name without a basionym author it is the whole citation.
+ */
+export function combiningAuthor(authors: string | null): string | null {
+  if (!authors) return null;
+  const trimmed = authors.trim();
+  if (!trimmed.startsWith("(")) return trimmed || null;
+  const close = trimmed.lastIndexOf(")");
+  const rest = close >= 0 ? trimmed.slice(close + 1).trim() : "";
+  return rest || null;
+}
+
+export function taxonPath(species: IDashboardSpecies): string[] {
+  return TAXON_RANK_FIELDS.map((field) => (species[field] as string | null) || UNKNOWN_TAXON);
+}
+
+const PREDICATES: {
+  [K in DashboardFilterKey]: (
+    _species: IDashboardSpecies,
+    _value: NonNullable<DashboardFilters[K]>
+  ) => boolean;
+} = {
+  taxon: (species, path) => {
+    const own = taxonPath(species);
+    return path.every((name, index) => own[index] === name);
+  },
+  years: (species, [from, to]) =>
+    species.year != null && species.year >= from && species.year <= to,
+  author: (species, author) => combiningAuthor(species.authors) === author,
+  country: (species, country) => species.type_country === country,
+  bem: (species, bem) => species.bem === bem,
+  habitat: (species, habitat) => species.habitats.includes(habitat),
+  state: (species, state) => species.distributions.includes(state),
+};
+
+/** Species matching every active filter, optionally ignoring one (cross-filtering). */
+export function filterSpecies(
+  list: IDashboardSpecies[],
+  filters: DashboardFilters,
+  except?: DashboardFilterKey
+): IDashboardSpecies[] {
+  const active = (Object.keys(filters) as DashboardFilterKey[]).filter(
+    (key) => key !== except && filters[key] != null
+  );
+  if (!active.length) return list;
+  return list.filter((species) =>
+    active.every((key) =>
+      (PREDICATES[key] as (_species: IDashboardSpecies, _value: unknown) => boolean)(
+        species,
+        filters[key]
+      )
+    )
+  );
+}
+
+export function yearExtent(list: IDashboardSpecies[]): [number, number] | null {
+  let min = Infinity;
+  let max = -Infinity;
+  for (const species of list) {
+    if (species.year == null) continue;
+    min = Math.min(min, species.year);
+    max = Math.max(max, species.year);
+  }
+  return Number.isFinite(min) ? [min, max] : null;
+}
+
+export function buildTaxonTree(list: IDashboardSpecies[]): TaxonNode {
+  const makeNode = (
+    name: string,
+    depth: number,
+    parent: TaxonNode | null,
+    species: IDashboardSpecies | null
+  ): TaxonNode => ({
+    key: parent ? `${parent.key}/${name}` : ROOT_KEY,
+    name,
+    depth,
+    value: 0,
+    path: parent ? [...parent.path, name] : [],
+    children: new Map(),
+    kids: [],
+    parent,
+    species,
+  });
+
+  const root = makeNode("Fungi", 0, null, null);
+  for (const species of list) {
+    let node = root;
+    root.value += 1;
+    taxonPath(species).forEach((name, index) => {
+      let child = node.children.get(name);
+      if (!child) {
+        const depth = index + 1;
+        child = makeNode(name, depth, node, depth > GENUS_DEPTH ? species : null);
+        node.children.set(name, child);
+      }
+      child.value += 1;
+      node = child;
+    });
+  }
+
+  const sortKids = (node: TaxonNode) => {
+    node.kids = [...node.children.values()].sort(
+      (a, b) => b.value - a.value || a.name.localeCompare(b.name)
+    );
+    node.kids.forEach(sortKids);
+  };
+  sortKids(root);
+  return root;
+}
+
+export function findTaxonNode(root: TaxonNode, path: string[] | null): TaxonNode | null {
+  let node: TaxonNode | undefined = root;
+  for (const name of path ?? []) {
+    node = node.children.get(name);
+    if (!node) return null;
+  }
+  return node;
+}
+
+/**
+ * Explore page filters that can carry the dashboard selection: bem, one state
+ * (distributions) and a name search. Everything else is reported as not carried.
+ */
+export function exploreSearchParams(filters: DashboardFilters): {
+  params: URLSearchParams;
+  notCarried: DashboardFilterKey[];
+} {
+  const params = new URLSearchParams();
+  const notCarried: DashboardFilterKey[] = [];
+
+  if (filters.bem) params.set("bem", filters.bem);
+  if (filters.state) params.set("distributions", filters.state);
+  if (filters.taxon) {
+    const last = filters.taxon[filters.taxon.length - 1];
+    if (filters.taxon.length >= GENUS_DEPTH && last !== UNKNOWN_TAXON) params.set("search", last);
+    else notCarried.push("taxon");
+  }
+  (["years", "author", "country", "habitat"] as const).forEach((key) => {
+    if (filters[key] != null) notCarried.push(key);
+  });
+
+  return { params, notCarried };
+}
+
+export function taxonNameText(
+  name: string,
+  depth: number,
+  translate: (_key: string) => string
+): string {
+  if (depth === 0) return translate("home.dashboard.ranks.root");
+  if (name === UNKNOWN_TAXON) return translate("home.dashboard.unknown_taxon");
+  return name;
+}

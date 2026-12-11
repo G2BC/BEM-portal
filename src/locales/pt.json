@@ -58,6 +58,99 @@
         "description": "Explore espécies, registros e informações científicas sobre os cogumelos comestíveis do Brasil",
         "cta": "Explorar espécies",
         "secondary_cta": "Ver mapa de distribuição"
+      },
+      "dashboard": {
+        "title": "Explore a diversidade do BEM",
+        "description": "Clique em um grupo da classificação para ver só as espécies dele. Os números e os gráficos passam a considerar apenas as espécies selecionadas.",
+        "loading": "Carregando os dados do painel…",
+        "error": "Não foi possível carregar os dados do painel.",
+        "retry": "Tentar novamente",
+        "empty": "Ainda não há espécies publicadas para exibir.",
+        "note": "As categorias BEM resumem a classificação científica de Drewinski et al. (2024). Elas não servem para identificar cogumelos na natureza nem para decidir se um cogumelo pode ser consumido.",
+        "kpis": {
+          "label": "Indicadores das espécies selecionadas",
+          "species": "Espécies",
+          "species_tip": "Espécies publicadas no BEM, exceto as venenosas (P1 e P2), dentro dos filtros ativos.",
+          "genera": "Gêneros",
+          "genera_tip": "Gêneros distintos entre as espécies selecionadas.",
+          "families": "Famílias",
+          "families_tip": "Famílias distintas entre as espécies selecionadas.",
+          "brazilian_type": "Espécies Tipo Brasileiras",
+          "brazilian_type_tip": "Espécies cujo material-tipo do nome aceito (T) ou de um sinônimo (TS) foi coletado no Brasil.",
+          "observations": "Observações",
+          "observations_tip": "Registros no Brasil de todas as espécies do painel. Este número não muda com os filtros."
+        },
+        "filters": {
+          "label": "Filtros ativos",
+          "hint": "Nenhum filtro ativo. Clique em um grupo da classificação para filtrar.",
+          "remove": "Remover filtro:",
+          "clear": "Limpar filtros",
+          "selected_one": "{{count}} espécie selecionada",
+          "selected_other": "{{count}} espécies selecionadas",
+          "explore": "Ver no Explorar",
+          "not_carried": "Não levado ao Explorar, que não filtra por {{list}}.",
+          "chip": {
+            "years": "Nome publicado entre {{from}} e {{to}}",
+            "author": "Autor: {{value}}",
+            "country": "País do tipo: {{value}}",
+            "bem": "Categoria: {{value}}",
+            "habitat": "Ambiente: {{value}}",
+            "state": "Estado: {{value}}"
+          },
+          "names": {
+            "taxon": "grupo acima de gênero",
+            "years": "período",
+            "author": "autor",
+            "country": "país do tipo",
+            "habitat": "ambiente"
+          }
+        },
+        "ranks": {
+          "root": "Todos os fungos",
+          "root_short": "Todos",
+          "phylum": "Filo",
+          "class": "Classe",
+          "order": "Ordem",
+          "family": "Família",
+          "genus": "Gênero",
+          "species": "Espécie"
+        },
+        "rank_count": {
+          "phylum_one": "{{count}} filo",
+          "phylum_other": "{{count}} filos",
+          "class_one": "{{count}} classe",
+          "class_other": "{{count}} classes",
+          "order_one": "{{count}} ordem",
+          "order_other": "{{count}} ordens",
+          "family_one": "{{count}} família",
+          "family_other": "{{count}} famílias",
+          "genus_one": "{{count}} gênero",
+          "genus_other": "{{count}} gêneros",
+          "species_one": "{{count}} espécie",
+          "species_other": "{{count}} espécies"
+        },
+        "unknown_taxon": "Sem informação",
+        "panel": {
+          "show_table": "Ver tabela",
+          "show_chart": "Ver gráfico"
+        },
+        "taxonomy": {
+          "title": "Classificação taxonômica",
+          "description": "Cada ponto é um grupo da classificação, com tamanho proporcional ao número de espécies; as espécies aparecem na cor da categoria BEM. Clique em um grupo para abri-lo e filtrar; clique de novo para voltar. Pelo teclado: setas para navegar, seta à direita para abrir um subgrupo, Enter para filtrar. A classificação organiza nomes e não representa parentesco evolutivo.",
+          "tree_label": "Classificação taxonômica em árvore",
+          "crumbs_label": "Nível da classificação",
+          "empty": "Nenhuma espécie deste grupo com os outros filtros ativos.",
+          "share": "{{percent}} de {{group}}",
+          "more_one": "e mais {{count}}",
+          "more_other": "e mais {{count}}",
+          "category": "Categoria {{bem}}",
+          "brazilian_type": "Material-tipo do nome aceito coletado no Brasil (T)",
+          "brazilian_type_synonym": "Sinônimo com material-tipo coletado no Brasil (TS)",
+          "open_species": "Enter abre a página da espécie",
+          "table_caption": "Subgrupos de {{group}}",
+          "table_species": "Espécies",
+          "table_share": "%"
+        }
       }
     },
     "distribution_page": {

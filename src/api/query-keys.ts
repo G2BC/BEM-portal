@@ -8,6 +8,7 @@ export const speciesKeys = {
   observations: (id: string | number) => [...speciesKeys.detail(id), "observations"] as const,
   statistics: () => [...speciesKeys.all, "statistics"] as const,
   distributionStatistics: () => [...speciesKeys.all, "distribution-statistics"] as const,
+  dashboardStatistics: () => [...speciesKeys.all, "dashboard-statistics"] as const,
   explore: (params: Record<string, unknown>) => [...speciesKeys.all, "explore", params] as const,
   outdated: (params: Record<string, unknown>) => [...speciesKeys.all, "outdated", params] as const,
 };
