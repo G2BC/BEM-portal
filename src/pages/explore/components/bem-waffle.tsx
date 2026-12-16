@@ -8,16 +8,16 @@ import { normalize } from "@/lib/lang";
 import { cn } from "@/lib/utils";
 import { useMemo } from "react";
 import { useTranslation } from "react-i18next";
-import type { TableSpec } from "../types";
-import type { HomeDashboardState } from "../useHomeDashboard";
+import type { TableSpec } from "@/components/data-viz/types";
+import type { ExplorePageState } from "../useExplorePage";
 import { countBy } from "../utils";
-import { ChartTooltip } from "./chart-tooltip";
-import { DashboardPanel } from "./dashboard-panel";
-import { useChartTooltip } from "./use-chart-tooltip";
-import { useElementWidth } from "./use-element-width";
+import { ChartTooltip } from "@/components/data-viz/chart-tooltip";
+import { DashboardPanel } from "@/components/data-viz/dashboard-panel";
+import { useChartTooltip } from "@/components/data-viz/use-chart-tooltip";
+import { useElementWidth } from "@/components/data-viz/use-element-width";
 
 type BemWaffleProps = Pick<
-  HomeDashboardState,
+  ExplorePageState,
   "crossFiltered" | "filters" | "setFilter" | "activeFilters" | "downloadTable"
 >;
 

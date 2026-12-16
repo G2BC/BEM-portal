@@ -7,7 +7,8 @@ import { useQuery } from "@tanstack/react-query";
 import { useCallback, useMemo, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { useParams } from "react-router";
-import { EMPTY_FILTERS, SITE_URL, TAXON_RANK_KEYS } from "./constants";
+import { EMPTY_FILTERS, TAXON_RANK_KEYS } from "./constants";
+import { SITE_URL } from "@/components/data-viz/constants";
 import {
   buildCsv,
   buildJson,
@@ -15,16 +16,15 @@ import {
   saveBlob,
   type ExportLabels,
   type ExportMetadata,
-} from "./export";
+} from "@/components/data-viz/export";
+import type { DashboardFilterKey, DashboardFilters } from "./types";
 import type {
-  DashboardFilterKey,
-  DashboardFilters,
   DownloadFormat,
   DownloadScope,
   TableColumn,
   TableRow,
   TableSpec,
-} from "./types";
+} from "@/components/data-viz/types";
 import {
   buildTaxonTree,
   exploreSearchParams,
@@ -37,7 +37,7 @@ import {
 
 const FILTER_KEYS = Object.keys(EMPTY_FILTERS) as DashboardFilterKey[];
 
-export function useHomeDashboard() {
+export function useExplorePage() {
   const { t } = useTranslation();
   const { lang } = useParams();
   const locale = lang ?? DEFAULT_LOCALE;
@@ -320,4 +320,4 @@ export function useHomeDashboard() {
   };
 }
 
-export type HomeDashboardState = ReturnType<typeof useHomeDashboard>;
+export type ExplorePageState = ReturnType<typeof useExplorePage>;

@@ -1,7 +1,7 @@
 import { Suspense, lazy, useEffect, useRef, useState } from "react";
 import { useTranslation } from "react-i18next";
 
-const HomeDashboard = lazy(() => import("../dashboard"));
+const HomeDashboard = lazy(() => import("@/pages/explore"));
 
 /**
  * Dashboard section of the home page (BEM-78). Its code and its data are only

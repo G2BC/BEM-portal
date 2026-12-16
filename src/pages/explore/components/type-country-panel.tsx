@@ -1,14 +1,14 @@
 import { useMemo } from "react";
 import { useTranslation } from "react-i18next";
 import { BRAZIL_COUNTRY } from "../constants";
-import type { TableSpec } from "../types";
-import type { HomeDashboardState } from "../useHomeDashboard";
+import type { TableSpec } from "@/components/data-viz/types";
+import type { ExplorePageState } from "../useExplorePage";
 import { countBy, topEntries } from "../utils";
 import { BarList, type BarRow } from "./bar-list";
-import { DashboardPanel } from "./dashboard-panel";
+import { DashboardPanel } from "@/components/data-viz/dashboard-panel";
 
 type TypeCountryPanelProps = Pick<
-  HomeDashboardState,
+  ExplorePageState,
   | "crossFiltered"
   | "selected"
   | "filters"

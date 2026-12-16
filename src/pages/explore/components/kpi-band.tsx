@@ -1,10 +1,10 @@
 import { HoverPopover } from "@/components/hover-popover";
 import { Skeleton } from "@/components/ui/skeleton";
 import { useTranslation } from "react-i18next";
-import type { HomeDashboardState } from "../useHomeDashboard";
+import type { ExplorePageState } from "../useExplorePage";
 
 interface KpiBandProps {
-  kpis?: HomeDashboardState["kpis"];
+  kpis?: ExplorePageState["kpis"];
   loading?: boolean;
 }
 

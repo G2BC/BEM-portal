@@ -5,12 +5,12 @@ import { useTranslation } from "react-i18next";
 import { Link } from "react-router";
 import { TAXON_RANK_KEYS } from "../constants";
 import type { DashboardFilterKey } from "../types";
-import type { HomeDashboardState } from "../useHomeDashboard";
-import { DownloadMenu } from "./download-menu";
+import type { ExplorePageState } from "../useExplorePage";
+import { DownloadMenu } from "@/components/data-viz/download-menu";
 import { TaxonName } from "./taxon-name";
 
 type FilterBarProps = Pick<
-  HomeDashboardState,
+  ExplorePageState,
   | "filters"
   | "setFilter"
   | "clearFilters"

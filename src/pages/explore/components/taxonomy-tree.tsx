@@ -6,17 +6,16 @@ import { useNavigate } from "react-router";
 import {
   GENUS_DEPTH,
   INITIAL_EXPANDED,
-  INK,
-  MUTED_DARK,
-  PRIMARY,
   ROOT_KEY,
   SPECIES_DEPTH,
   TAXON_RANK_KEYS,
 } from "../constants";
-import type { DownloadFormat, TableSpec, TaxonNode } from "../types";
-import { ChartTooltip } from "./chart-tooltip";
-import { useChartTooltip } from "./use-chart-tooltip";
-import { DashboardPanel } from "./dashboard-panel";
+import { INK, MUTED_DARK, PRIMARY } from "@/components/data-viz/constants";
+import type { TaxonNode } from "../types";
+import type { DownloadFormat, TableSpec } from "@/components/data-viz/types";
+import { ChartTooltip } from "@/components/data-viz/chart-tooltip";
+import { useChartTooltip } from "@/components/data-viz/use-chart-tooltip";
+import { DashboardPanel } from "@/components/data-viz/dashboard-panel";
 import { taxonNameText } from "../utils";
 import { TaxonName } from "./taxon-name";
 

@@ -10,11 +10,11 @@ import { TypeCountryPanel } from "./components/type-country-panel";
 import { YearSwarm } from "./components/year-swarm";
 import { KpiBand } from "./components/kpi-band";
 import { TaxonomyTree } from "./components/taxonomy-tree";
-import { useHomeDashboard } from "./useHomeDashboard";
+import { useExplorePage } from "./useExplorePage";
 
-export default function HomeDashboard() {
+export default function ExplorePage() {
   const { t } = useTranslation();
-  const dashboard = useHomeDashboard();
+  const dashboard = useExplorePage();
 
   let body: React.ReactNode;
   if (dashboard.isLoading) {

@@ -1,7 +1,7 @@
 import { cn } from "@/lib/utils";
 import { useId, useState, type ReactNode } from "react";
 import { useTranslation } from "react-i18next";
-import type { DownloadFormat, TableSpec } from "../types";
+import type { DownloadFormat, TableSpec } from "./types";
 import { DataTable } from "./data-table";
 import { DownloadMenu } from "./download-menu";
 

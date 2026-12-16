@@ -1,7 +1,7 @@
 import { cn } from "@/lib/utils";
 import { useMemo } from "react";
 import { useTranslation } from "react-i18next";
-import type { TableCell, TableSpec } from "../types";
+import type { TableCell, TableSpec } from "./types";
 
 interface DataTableProps {
   spec: TableSpec;

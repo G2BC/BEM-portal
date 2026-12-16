@@ -10,7 +10,7 @@ import { cn } from "@/lib/utils";
 import { Download } from "lucide-react";
 import { Fragment } from "react";
 import { useTranslation } from "react-i18next";
-import type { DownloadFormat, DownloadScope } from "../types";
+import type { DownloadFormat, DownloadScope } from "./types";
 
 interface DownloadMenuProps {
   label: string;

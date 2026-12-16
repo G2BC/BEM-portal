@@ -2,16 +2,16 @@ import { CLASSIFICATIONS } from "@/constants/bem_classifications";
 import { cn } from "@/lib/utils";
 import { useMemo } from "react";
 import { useTranslation } from "react-i18next";
-import { INK, PRIMARY, STATE_TILES } from "../constants";
-import type { TableSpec } from "../types";
-import type { HomeDashboardState } from "../useHomeDashboard";
+import { INK, PRIMARY, STATE_TILES } from "@/components/data-viz/constants";
+import type { TableSpec } from "@/components/data-viz/types";
+import type { ExplorePageState } from "../useExplorePage";
 import { countBy } from "../utils";
-import { ChartTooltip } from "./chart-tooltip";
-import { DashboardPanel } from "./dashboard-panel";
-import { useChartTooltip } from "./use-chart-tooltip";
+import { ChartTooltip } from "@/components/data-viz/chart-tooltip";
+import { DashboardPanel } from "@/components/data-viz/dashboard-panel";
+import { useChartTooltip } from "@/components/data-viz/use-chart-tooltip";
 
 type StateTilesProps = Pick<
-  HomeDashboardState,
+  ExplorePageState,
   "crossFiltered" | "filters" | "setFilter" | "activeFilters" | "downloadTable" | "stateLabel"
 >;
 

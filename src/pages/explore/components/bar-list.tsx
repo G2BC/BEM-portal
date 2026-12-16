@@ -1,9 +1,9 @@
 import { cn } from "@/lib/utils";
 import { useMemo, type ReactNode } from "react";
 import { useTranslation } from "react-i18next";
-import { INK, MUTED_DARK, PRIMARY } from "../constants";
-import { ChartTooltip } from "./chart-tooltip";
-import { useChartTooltip } from "./use-chart-tooltip";
+import { INK, MUTED_DARK, PRIMARY } from "@/components/data-viz/constants";
+import { ChartTooltip } from "@/components/data-viz/chart-tooltip";
+import { useChartTooltip } from "@/components/data-viz/use-chart-tooltip";
 
 export interface BarRow {
   /** null for an aggregate row ("other countries"), which is not a filter. */
