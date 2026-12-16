@@ -1,7 +1,7 @@
 import React from "react";
-import { SpecieCard } from "@/pages/explore/components/specie-card";
-import { SpecieCardSkeleton } from "@/pages/explore/components/specie-card-skeleton";
-import { useExplorePage } from "./useExplorePage";
+import { SpecieCard } from "@/pages/search/components/specie-card";
+import { SpecieCardSkeleton } from "@/pages/search/components/specie-card-skeleton";
+import { useSearchPage } from "./useSearchPage";
 import { useTranslation } from "react-i18next";
 import { Button } from "@/components/ui/button";
 import { FilterModal } from "./components/filter-modal";
@@ -9,7 +9,7 @@ import { FilterTags } from "./components/filter-tags";
 import { Skeleton } from "@/components/ui/skeleton";
 import { SpeciesStatisticsBar } from "./components/species-statistics-bar";
 
-export default function ExplorePage() {
+export default function SearchPage() {
   const {
     dados,
     statistics,
@@ -30,7 +30,7 @@ export default function ExplorePage() {
     changeConservation,
     changeDistributions,
     applyFilters,
-  } = useExplorePage();
+  } = useSearchPage();
   const { t } = useTranslation();
 
   const loadMoreSentinelRef = React.useRef<HTMLDivElement | null>(null);
