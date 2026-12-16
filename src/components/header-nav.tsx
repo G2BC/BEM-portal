@@ -14,6 +14,7 @@ const mainLinks = [
   { path: "/", label: "header.home" },
   { path: "/distribuicao", label: "header.distribution" },
   { path: "/explorar", label: "header.explore" },
+  { path: "/busca", label: "header.search" },
 ];
 
 const sobreLinks = [

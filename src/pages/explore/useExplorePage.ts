@@ -113,7 +113,7 @@ export function useExplorePage() {
   const explore = useMemo(() => {
     const { params, notCarried } = exploreSearchParams(filters);
     const qs = params.toString();
-    return { href: `/${locale}/explorar${qs ? `?${qs}` : ""}`, notCarried };
+    return { href: `/${locale}/busca${qs ? `?${qs}` : ""}`, notCarried };
   }, [filters, locale]);
 
   const habitatLabel = useCallback(

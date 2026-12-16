@@ -24,8 +24,9 @@
     },
     "header": {
       "home": "Home",
-      "distribution": "Distribution",
+      "distribution": "Distribution Map",
       "explore": "Explore",
+      "search": "Search",
       "about": "About",
       "publications": "Publications",
       "collaborators": "Collaborators",
@@ -60,8 +61,6 @@
         "secondary_cta": "View distribution map"
       },
       "dashboard": {
-        "title": "Explore BEM's diversity",
-        "description": "Click a group of the classification, a period, an author, a BEM category, a state, a country or a habitat. The figures and every chart then consider only the selected species.",
         "loading": "Loading the dashboard data…",
         "error": "The dashboard data could not be loaded.",
         "retry": "Try again",
@@ -87,8 +86,8 @@
           "clear": "Clear filters",
           "selected_one": "{{count}} species selected",
           "selected_other": "{{count}} species selected",
-          "explore": "View in Explore",
-          "not_carried": "Not carried over to Explore, which does not filter by {{list}}.",
+          "explore": "View in Search",
+          "not_carried": "Not carried over to Search, which does not filter by {{list}}.",
           "chip": {
             "years": "Name published between {{from}} and {{to}}",
             "author": "Author: {{value}}",

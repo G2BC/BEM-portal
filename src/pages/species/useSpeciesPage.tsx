@@ -25,7 +25,7 @@ export function useSpeciesPage() {
 
   useEffect(() => {
     if (speciesQuery.isError) {
-      navigate(`/${lang ?? DEFAULT_LOCALE}/explorar`);
+      navigate(`/${lang ?? DEFAULT_LOCALE}/busca`);
     }
   }, [speciesQuery.isError, navigate, lang]);
 

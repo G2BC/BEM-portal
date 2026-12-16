@@ -12,6 +12,7 @@ const ROUTES = [
   "/",
   "/pt",
   "/pt/explorar",
+  "/pt/busca",
   "/pt/sobre",
   "/pt/publicacoes",
   "/pt/distribuicao",
@@ -19,6 +20,7 @@ const ROUTES = [
   "/pt/colaboradores",
   "/en",
   "/en/explorar",
+  "/en/busca",
   "/en/sobre",
   "/en/publicacoes",
   "/en/distribuicao",
@@ -29,17 +31,19 @@ const ROUTES = [
 const TITLES: Record<string, string> = {
   "/": "BEM - Banco de dados sobre cogumelos comestíveis do Brasil",
   "/pt": "BEM - Banco de dados sobre cogumelos comestíveis do Brasil",
-  "/pt/explorar": "Explorar espécies - BEM",
+  "/pt/explorar": "Explorar os dados - BEM",
+  "/pt/busca": "Buscar espécies - BEM",
   "/pt/sobre": "Sobre o projeto - BEM",
   "/pt/publicacoes": "Publicações - BEM",
-  "/pt/distribuicao": "Distribuição geográfica - BEM",
+  "/pt/distribuicao": "Mapa de Distribuição - BEM",
   "/pt/contato": "Contato - BEM",
   "/pt/colaboradores": "Colaboradores - BEM",
   "/en": "BEM - Brazilian edible mushrooms database",
-  "/en/explorar": "Explore species - BEM",
+  "/en/explorar": "Explore the data - BEM",
+  "/en/busca": "Search species - BEM",
   "/en/sobre": "About the project - BEM",
   "/en/publicacoes": "Publications - BEM",
-  "/en/distribuicao": "Geographic distribution - BEM",
+  "/en/distribuicao": "Distribution Map - BEM",
   "/en/contato": "Contact - BEM",
   "/en/colaboradores": "Contributors - BEM",
 };
@@ -49,19 +53,25 @@ const DESCRIPTIONS: Record<string, string> = {
   "/pt":
     "Plataforma de divulgação científica sobre cogumelos comestíveis do Brasil com informações taxonômicas, distribuição e publicações",
   "/pt/explorar":
-    "Catálogo para explorar espécies de cogumelos comestíveis do Brasil por classificação e filtros",
+    "Painel com a classificação, os anos de descrição, as categorias BEM, os estados e os ambientes das espécies, com filtros cruzados e downloads",
+  "/pt/busca":
+    "Catálogo para buscar espécies de cogumelos comestíveis do Brasil por classificação e filtros",
   "/pt/sobre": "Conheça objetivos, equipe e contexto científico do projeto BEM",
   "/pt/publicacoes": "Acesse publicações e referências científicas relacionadas ao projeto",
-  "/pt/distribuicao": "Visualize a distribuição geográfica das espécies registradas",
+  "/pt/distribuicao":
+    "Mapa dos estados e dos registros de ocorrência das espécies, com filtros por categoria BEM e década de descrição",
   "/pt/contato": "Envie dúvidas e contribua com novas informações científicas",
   "/pt/colaboradores": "Conheça as pessoas e instituições que constroem o BEM",
   "/en":
     "Scientific outreach platform about Brazilian edible mushrooms with taxonomy, distribution and publications",
   "/en/explorar":
-    "Catalog to explore Brazilian edible mushroom species with filters and classification",
+    "Dashboard of the classification, description years, BEM categories, states and habitats of the species, with linked filters and downloads",
+  "/en/busca":
+    "Catalog to search Brazilian edible mushroom species with filters and classification",
   "/en/sobre": "Learn about the goals, team and scientific context behind BEM",
   "/en/publicacoes": "Browse publications and scientific references related to the project",
-  "/en/distribuicao": "View the geographic distribution of recorded species",
+  "/en/distribuicao":
+    "Map of the states and occurrence records of the species, with filters by BEM category and description decade",
   "/en/contato": "Send questions and contribute new scientific information",
   "/en/colaboradores": "Meet the people and institutions building BEM",
 };
@@ -74,19 +84,21 @@ const BASE_URL = (import.meta.env.VITE_SITE_URL?.trim() || "https://bem.uneb.br"
 const BREADCRUMB_LABELS = {
   pt: {
     home: "Início",
-    explorar: "Explorar espécies",
+    explorar: "Explorar os dados",
+    busca: "Buscar espécies",
     sobre: "Sobre o projeto",
     publicacoes: "Publicações",
-    distribuicao: "Distribuição geográfica",
+    distribuicao: "Mapa de Distribuição",
     contato: "Contato",
     colaboradores: "Colaboradores",
   },
   en: {
     home: "Home",
-    explorar: "Explore species",
+    explorar: "Explore the data",
+    busca: "Search species",
     sobre: "About the project",
     publicacoes: "Publications",
-    distribuicao: "Geographic distribution",
+    distribuicao: "Distribution Map",
     contato: "Contact",
     colaboradores: "Contributors",
   },

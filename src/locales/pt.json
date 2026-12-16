@@ -24,8 +24,9 @@
     },
     "header": {
       "home": "Início",
-      "distribution": "Distribuição",
+      "distribution": "Mapa de Distribuição",
       "explore": "Explorar",
+      "search": "Busca",
       "about": "Sobre",
       "publications": "Publicações",
       "collaborators": "Colaboradores",
@@ -60,8 +61,6 @@
         "secondary_cta": "Ver mapa de distribuição"
       },
       "dashboard": {
-        "title": "Explore a diversidade do BEM",
-        "description": "Clique em um grupo da classificação, um período, um autor, uma categoria BEM, um estado, um país ou um ambiente. Os números e todos os gráficos passam a considerar apenas as espécies selecionadas.",
         "loading": "Carregando os dados do painel…",
         "error": "Não foi possível carregar os dados do painel.",
         "retry": "Tentar novamente",
@@ -87,8 +86,8 @@
           "clear": "Limpar filtros",
           "selected_one": "{{count}} espécie selecionada",
           "selected_other": "{{count}} espécies selecionadas",
-          "explore": "Ver no Explorar",
-          "not_carried": "Não levado ao Explorar, que não filtra por {{list}}.",
+          "explore": "Ver na Busca",
+          "not_carried": "Não levado à Busca, que não filtra por {{list}}.",
           "chip": {
             "years": "Nome publicado entre {{from}} e {{to}}",
             "author": "Autor: {{value}}",

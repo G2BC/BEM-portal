@@ -72,7 +72,8 @@ export default function ExplorePage() {
   }
 
   return (
-    <>
+    <div className="bg-white pb-20">
+      <h1 className="sr-only">{t("header.explore")}</h1>
       <KpiBand
         kpis={dashboard.hasData ? dashboard.kpis : undefined}
         loading={dashboard.isLoading}
@@ -83,6 +84,6 @@ export default function ExplorePage() {
           {t("home.dashboard.note")}
         </p>
       </div>
-    </>
+    </div>
   );
 }

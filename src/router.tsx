@@ -5,9 +5,11 @@ import { DEFAULT_LOCALE } from "./lib/lang";
 import LanguageGuard from "./components/language-guard";
 import { useLanguageStore } from "./stores/useLanguageStore";
 import { AuthGuard } from "./components/auth-guard";
+import { ExploreRoute } from "./components/explore-route";
 
 const HomePage = React.lazy(() => import("./pages/home"));
 const SearchPage = React.lazy(() => import("./pages/search"));
+const ExplorePage = React.lazy(() => import("./pages/explore"));
 const GlossaryPage = React.lazy(() => import("./pages/glossary"));
 const GuidancePage = React.lazy(() => import("./pages/guidance-&-orientations"));
 const AboutPage = React.lazy(() => import("./pages/about"));
@@ -78,7 +80,8 @@ function Router() {
         <Route element={<BaseLayout />}>
           <Route index element={<HomePage />} />
           <Route path="distribuicao" element={<DistributionPage />} />
-          <Route path="explorar" element={<SearchPage />} />
+          <Route path="explorar" element={<ExploreRoute page={<ExplorePage />} />} />
+          <Route path="busca" element={<SearchPage />} />
           <Route path="sobre" element={<AboutPage />} />
           <Route path="glossario" element={<GlossaryPage />} />
           <Route path="publicacoes" element={<PublicationsPage />} />
