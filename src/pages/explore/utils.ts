@@ -3,9 +3,12 @@ import {
   BRANCH_SEPARATOR,
   GENUS_DEPTH,
   ROOT_KEY,
+  EMPTY_FILTERS,
+  FILTER_PARAMS,
   TAXON_PATH_SEPARATOR,
   TAXON_RANK_FIELDS,
   UNKNOWN_TAXON,
+  YEARS_SEPARATOR,
 } from "./constants";
 import type { DashboardFilterKey, DashboardFilters, TaxonNode } from "./types";
 
@@ -131,6 +134,48 @@ function walkTaxonPath(root: TaxonNode, names: string[]): TaxonNode[] {
     node = next;
   }
   return nodes;
+}
+
+/** The single-value filters: valid when at least one species matches the value. */
+const VALUE_FILTER_KEYS = ["author", "country", "bem", "habitat", "state"] as const;
+
+/** ?anos=1880-1920 -> a range clamped to the data; the full range is no filter at all. */
+export function parseYearsParam(
+  value: string | null,
+  fullYears: [number, number] | null
+): [number, number] | null {
+  const match = value?.match(/^(\d{1,4})-(\d{1,4})$/);
+  if (!match || !fullYears) return null;
+  const a = Number(match[1]);
+  const b = Number(match[2]);
+  const from = Math.max(Math.min(a, b), fullYears[0]);
+  const to = Math.min(Math.max(a, b), fullYears[1]);
+  if (from > to || (from === fullYears[0] && to === fullYears[1])) return null;
+  return [from, to];
+}
+
+export function formatYearsParam([from, to]: [number, number]): string {
+  return `${from}${YEARS_SEPARATOR}${to}`;
+}
+
+/** Dashboard filters read from the URL; any invalid value falls back to no filter. */
+export function parseFilterParams(
+  params: URLSearchParams,
+  species: IDashboardSpecies[],
+  tree: TaxonNode,
+  fullYears: [number, number] | null
+): DashboardFilters {
+  const filters: DashboardFilters = {
+    ...EMPTY_FILTERS,
+    taxon: parseTaxonParam(params.get(FILTER_PARAMS.taxon), tree),
+    years: parseYearsParam(params.get(FILTER_PARAMS.years), fullYears),
+  };
+  for (const key of VALUE_FILTER_KEYS) {
+    const value = params.get(FILTER_PARAMS[key]);
+    const matches = PREDICATES[key] as (_species: IDashboardSpecies, _value: string) => boolean;
+    filters[key] = value && species.some((item) => matches(item, value)) ? value : null;
+  }
+  return filters;
 }
 
 /** ?no -> the selected group: the longest known prefix of the path, or null for the root. */

@@ -44,6 +44,21 @@ export const INITIAL_EXPANDED = [
  */
 export const TREE_PARAMS = { node: "no", branches: "ramos" } as const;
 export const TAXON_PATH_SEPARATOR = ".";
+export const YEARS_SEPARATOR = "-";
+
+/**
+ * URL parameter of each dashboard filter (replace, never push). None of them clashes with
+ * the Busca list parameters (search, bem, distributions, conservation).
+ */
+export const FILTER_PARAMS = {
+  taxon: TREE_PARAMS.node,
+  years: "anos",
+  author: "autor",
+  country: "pais",
+  bem: "categoria",
+  habitat: "ambiente",
+  state: "uf",
+} as const;
 export const BRANCH_SEPARATOR = ",";
 
 /** sessionStorage prefix for the scroll position of one history entry (location.key). */

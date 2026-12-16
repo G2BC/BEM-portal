@@ -9,6 +9,7 @@ import { useTranslation } from "react-i18next";
 import { useLocation, useNavigationType, useParams, useSearchParams } from "react-router";
 import {
   EMPTY_FILTERS,
+  FILTER_PARAMS,
   INITIAL_EXPANDED,
   ROOT_KEY,
   SCROLL_STORAGE_PREFIX,
@@ -39,9 +40,10 @@ import {
   findTaxonNode,
   formatBranchesParam,
   formatTaxonParam,
+  formatYearsParam,
   isNewCombination,
   parseBranchesParam,
-  parseTaxonParam,
+  parseFilterParams,
   taxonNameText,
   yearExtent,
 } from "./utils";
@@ -77,7 +79,6 @@ export function useExplorePage() {
     staleTime: 1000 * 60 * 30,
   });
 
-  const [localFilters, setLocalFilters] = useState<DashboardFilters>(EMPTY_FILTERS);
   const [searchParams, setSearchParams] = useSearchParams();
   const location = useLocation();
   const navigationType = useNavigationType();
@@ -85,15 +86,13 @@ export function useExplorePage() {
   const allSpecies = useMemo(() => query.data?.species ?? [], [query.data]);
   const fullYears = useMemo(() => yearExtent(allSpecies), [allSpecies]);
 
-  // The tree state lives in the URL (replace, never push), so Back from a species page
-  // returns to the same group with the same branches open.
+  // Filters and tree state live in the URL (replace, never push), so a link reproduces the
+  // view and Back from a species page returns to the same selection and open branches.
   const fullTree = useMemo(() => buildTaxonTree(allSpecies), [allSpecies]);
-  const taxonParam = searchParams.get(TREE_PARAMS.node);
   const branchesParam = searchParams.get(TREE_PARAMS.branches);
-  const taxonFilter = useMemo(() => parseTaxonParam(taxonParam, fullTree), [taxonParam, fullTree]);
   const filters = useMemo(
-    () => ({ ...localFilters, taxon: taxonFilter }),
-    [localFilters, taxonFilter]
+    () => parseFilterParams(searchParams, allSpecies, fullTree, fullYears),
+    [searchParams, allSpecies, fullTree, fullYears]
   );
 
   const [defaultExpanded] = useState(
@@ -166,23 +165,33 @@ export function useExplorePage() {
         setTaxon(value as string[] | null);
         return;
       }
-      setLocalFilters((current) => {
-        let next = value;
-        // The full period is not a filter: only a narrowed range becomes a chip.
-        if (key === "years" && value && fullYears) {
-          const [from, to] = value as [number, number];
-          if (from <= fullYears[0] && to >= fullYears[1]) next = null as DashboardFilters[K];
+      updateParams((params) => {
+        const name = FILTER_PARAMS[key];
+        let text: string | null = null;
+        if (key === "years") {
+          // The full period is not a filter: only a narrowed range becomes a chip.
+          const range = value as [number, number] | null;
+          if (range && fullYears && (range[0] > fullYears[0] || range[1] < fullYears[1])) {
+            text = formatYearsParam(range);
+          }
+        } else {
+          text = value as string | null;
         }
-        return { ...current, [key]: next };
+        if (text) params.set(name, text);
+        else params.delete(name);
       });
     },
-    [fullYears, setTaxon]
+    [fullYears, setTaxon, updateParams]
   );
 
+  // One update: two setSearchParams calls in the same event would overwrite each other.
   const clearFilters = useCallback(() => {
-    setLocalFilters(EMPTY_FILTERS);
-    if (taxonFilter) setTaxon(null);
-  }, [taxonFilter, setTaxon]);
+    updateParams((params) => {
+      for (const name of Object.values(FILTER_PARAMS)) params.delete(name);
+      // Leaving a selected group resets the open branches, as selecting another one does.
+      if (filters.taxon) params.set(TREE_PARAMS.branches, "");
+    });
+  }, [filters.taxon, updateParams]);
 
   const selected = useMemo(() => filterSpecies(allSpecies, filters), [allSpecies, filters]);
 
