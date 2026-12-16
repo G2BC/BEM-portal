@@ -3,13 +3,7 @@ import { hierarchy, tree, type HierarchyPointNode } from "d3-hierarchy";
 import { useEffect, useMemo, useRef, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { useNavigate } from "react-router";
-import {
-  GENUS_DEPTH,
-  INITIAL_EXPANDED,
-  ROOT_KEY,
-  SPECIES_DEPTH,
-  TAXON_RANK_KEYS,
-} from "../constants";
+import { GENUS_DEPTH, ROOT_KEY, SPECIES_DEPTH, TAXON_RANK_KEYS } from "../constants";
 import { INK, MUTED_DARK, PRIMARY } from "@/components/data-viz/constants";
 import type { TaxonNode } from "../types";
 import type { DownloadFormat, TableSpec } from "@/components/data-viz/types";
@@ -18,6 +12,7 @@ import { useChartTooltip } from "@/components/data-viz/use-chart-tooltip";
 import { DashboardPanel } from "@/components/data-viz/dashboard-panel";
 import { taxonNameText } from "../utils";
 import { TaxonName } from "./taxon-name";
+import type { SavedScroll } from "../useExplorePage";
 
 interface TaxonomyTreeProps {
   focus: TaxonNode | null;
@@ -25,10 +20,16 @@ interface TaxonomyTreeProps {
   speciesHref: (_scientificName: string) => string;
   filtered: boolean;
   onDownloadTable: (_spec: TableSpec, _format: DownloadFormat) => void;
+  /** Open group keys; kept in the URL by the page. */
+  expanded: Set<string>;
+  onExpandedChange: (_expanded: Set<string>) => void;
+  /** Called before leaving for a species page, with the tree's horizontal scroll. */
+  onLeave: (_treeScrollX: number) => void;
+  /** Position to restore when Back returns to this page; null on a fresh visit. */
+  savedScroll: SavedScroll | null;
 }
 
 const ROW_HEIGHT = 26;
-const NARROW_WIDTH = 640;
 const SPECIES_RADIUS = 5;
 const LABEL_GAP = 8;
 const COLUMN_GAP = 28;
@@ -57,6 +58,10 @@ export function TaxonomyTree({
   speciesHref,
   filtered,
   onDownloadTable,
+  expanded,
+  onExpandedChange,
+  onLeave,
+  savedScroll,
 }: TaxonomyTreeProps) {
   const { t, i18n } = useTranslation();
   const navigate = useNavigate();
@@ -68,25 +73,10 @@ export function TaxonomyTree({
   const wrapperRef = useRef<HTMLDivElement>(null);
   const nodeRefs = useRef(new Map<string, SVGGElement>());
   const [width, setWidth] = useState(1024);
-  // On a phone the tree opens at the phyla only; it scrolls sideways as it grows.
-  const [expanded, setExpanded] = useState(
-    () =>
-      new Set(
-        typeof window !== "undefined" && window.innerWidth < NARROW_WIDTH
-          ? [ROOT_KEY]
-          : INITIAL_EXPANDED
-      )
-  );
   const [activeKey, setActiveKey] = useState(ROOT_KEY);
   const [pendingFocus, setPendingFocus] = useState<string | null>(null);
-  const [lastFocusKey, setLastFocusKey] = useState(focus?.key ?? ROOT_KEY);
+  const restoredScroll = useRef<SavedScroll | null>(null);
   const { tip, showAtPointer, showAtElement, hide } = useChartTooltip();
-
-  // A new focus group starts from a clean slate: only its own subgroups are open.
-  if (focus && focus.key !== lastFocusKey) {
-    setLastFocusKey(focus.key);
-    setExpanded(new Set());
-  }
 
   useEffect(() => {
     const element = wrapperRef.current;
@@ -192,6 +182,15 @@ export function TaxonomyTree({
       ? activeKey
       : (focus?.key ?? ROOT_KEY);
 
+  // Back from a species page: once the tree is drawn, return to where the reader was.
+  const hasLayout = !!layout;
+  useEffect(() => {
+    if (!hasLayout || !savedScroll || restoredScroll.current === savedScroll) return;
+    restoredScroll.current = savedScroll;
+    if (wrapperRef.current) wrapperRef.current.scrollLeft = savedScroll.treeX;
+    window.scrollTo({ top: savedScroll.y, left: 0, behavior: "instant" });
+  }, [hasLayout, savedScroll]);
+
   useEffect(() => {
     if (!pendingFocus) return;
     nodeRefs.current.get(pendingFocus)?.focus({ preventScroll: false });
@@ -295,6 +294,7 @@ export function TaxonomyTree({
   const activate = (node: TaxonNode) => {
     setActiveKey(node.key);
     if (node.species?.scientific_name) {
+      onLeave(wrapperRef.current?.scrollLeft ?? 0);
       navigate(speciesHref(node.species.scientific_name));
       return;
     }
@@ -330,7 +330,7 @@ export function TaxonomyTree({
       case "ArrowRight":
         event.preventDefault();
         if (!node.species && !open && node.kids.length) {
-          setExpanded((current) => new Set(current).add(node.key));
+          onExpandedChange(new Set(expanded).add(node.key));
           setActiveKey(node.key);
           setPendingFocus(node.key);
         } else if (point.children) {
@@ -340,11 +340,12 @@ export function TaxonomyTree({
       case "ArrowLeft":
         event.preventDefault();
         if (open && expanded.has(node.key)) {
-          setExpanded((current) => {
-            const next = new Set(current);
-            next.delete(node.key);
-            return next;
-          });
+          // Closing a group closes its open subgroups too, so they do not reopen with it.
+          onExpandedChange(
+            new Set(
+              [...expanded].filter((key) => key !== node.key && !key.startsWith(`${node.key}/`))
+            )
+          );
           setActiveKey(node.key);
           setPendingFocus(node.key);
         } else {
@@ -480,34 +481,8 @@ export function TaxonomyTree({
                   : name
               }, ${isSpecies ? (node.species?.bem ?? "") : speciesCount(node.value)}`;
 
-              return (
-                <g
-                  key={node.key}
-                  ref={(element) => {
-                    if (element) nodeRefs.current.set(node.key, element);
-                    else nodeRefs.current.delete(node.key);
-                  }}
-                  transform={`translate(${point.y},${point.x})`}
-                  role="treeitem"
-                  aria-level={node.depth + 1}
-                  aria-selected={selected}
-                  aria-expanded={isSpecies ? undefined : open}
-                  aria-label={ariaLabel}
-                  tabIndex={node.key === effectiveActiveKey ? 0 : -1}
-                  className="group cursor-pointer outline-none"
-                  onClick={() => {
-                    hide();
-                    activate(node);
-                  }}
-                  onKeyDown={(event) => onKeyDown(event, point)}
-                  onPointerMove={(event) => showAtPointer(event, tooltipContent(node))}
-                  onPointerLeave={hide}
-                  onFocus={(event) => {
-                    setActiveKey(node.key);
-                    showAtElement(event.currentTarget, tooltipContent(node));
-                  }}
-                  onBlur={hide}
-                >
+              const mark = (
+                <>
                   <circle
                     r={radius + 3}
                     fill="transparent"
@@ -540,6 +515,62 @@ export function TaxonomyTree({
                       {meta}
                     </tspan>
                   </text>
+                </>
+              );
+
+              return (
+                <g
+                  key={node.key}
+                  ref={(element) => {
+                    if (element) nodeRefs.current.set(node.key, element);
+                    else nodeRefs.current.delete(node.key);
+                  }}
+                  transform={`translate(${point.y},${point.x})`}
+                  role="treeitem"
+                  aria-level={node.depth + 1}
+                  aria-selected={selected}
+                  aria-expanded={isSpecies ? undefined : open}
+                  aria-label={ariaLabel}
+                  tabIndex={node.key === effectiveActiveKey ? 0 : -1}
+                  className="group cursor-pointer outline-none"
+                  onClick={() => {
+                    hide();
+                    activate(node);
+                  }}
+                  onKeyDown={(event) => onKeyDown(event, point)}
+                  onPointerMove={(event) => showAtPointer(event, tooltipContent(node))}
+                  onPointerLeave={hide}
+                  onFocus={(event) => {
+                    setActiveKey(node.key);
+                    showAtElement(event.currentTarget, tooltipContent(node));
+                  }}
+                  onBlur={hide}
+                >
+                  {node.species?.scientific_name ? (
+                    // A real link, so middle-click and "open in new tab" work; a plain click
+                    // is left to the treeitem, which navigates inside the app.
+                    <a
+                      href={speciesHref(node.species.scientific_name)}
+                      tabIndex={-1}
+                      onClick={(event) => {
+                        if (
+                          event.button !== 0 ||
+                          event.metaKey ||
+                          event.ctrlKey ||
+                          event.shiftKey ||
+                          event.altKey
+                        ) {
+                          event.stopPropagation();
+                          return;
+                        }
+                        event.preventDefault();
+                      }}
+                    >
+                      {mark}
+                    </a>
+                  ) : (
+                    mark
+                  )}
                 </g>
               );
             })}

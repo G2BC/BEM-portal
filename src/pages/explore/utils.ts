@@ -1,5 +1,12 @@
 import type { IDashboardSpecies } from "@/api/species";
-import { GENUS_DEPTH, ROOT_KEY, TAXON_RANK_FIELDS, UNKNOWN_TAXON } from "./constants";
+import {
+  BRANCH_SEPARATOR,
+  GENUS_DEPTH,
+  ROOT_KEY,
+  TAXON_PATH_SEPARATOR,
+  TAXON_RANK_FIELDS,
+  UNKNOWN_TAXON,
+} from "./constants";
 import type { DashboardFilterKey, DashboardFilters, TaxonNode } from "./types";
 
 /**
@@ -111,6 +118,56 @@ export function buildTaxonTree(list: IDashboardSpecies[]): TaxonNode {
   };
   sortKids(root);
   return root;
+}
+
+/** Follows `names` down from `root` and stops at the first unknown name or below genus. */
+function walkTaxonPath(root: TaxonNode, names: string[]): TaxonNode[] {
+  const nodes: TaxonNode[] = [];
+  let node = root;
+  for (const name of names) {
+    const next = node.children.get(name);
+    if (!next || next.depth > GENUS_DEPTH) break;
+    nodes.push(next);
+    node = next;
+  }
+  return nodes;
+}
+
+/** ?no -> the selected group: the longest known prefix of the path, or null for the root. */
+export function parseTaxonParam(value: string | null, root: TaxonNode): string[] | null {
+  if (!value) return null;
+  const nodes = walkTaxonPath(root, value.split(TAXON_PATH_SEPARATOR));
+  return nodes.length ? nodes[nodes.length - 1].path : null;
+}
+
+export function formatTaxonParam(path: string[]): string {
+  return path.join(TAXON_PATH_SEPARATOR);
+}
+
+/**
+ * ?ramos -> the set of open group keys. Each branch names only its deepest open group;
+ * its ancestors are implied. An empty value means no open branch; a value with no known
+ * name gives null, so the caller falls back to the default.
+ */
+export function parseBranchesParam(value: string, root: TaxonNode): Set<string> | null {
+  if (value === "") return new Set();
+  const keys = new Set<string>();
+  for (const branch of value.split(BRANCH_SEPARATOR)) {
+    for (const node of walkTaxonPath(root, branch.split(TAXON_PATH_SEPARATOR))) {
+      keys.add(node.key);
+    }
+  }
+  return keys.size ? keys : null;
+}
+
+/** Open group keys -> ?ramos, keeping only the deepest open group of each branch. */
+export function formatBranchesParam(expanded: Set<string>): string {
+  const keys = [...expanded].filter((key) => key !== ROOT_KEY);
+  return keys
+    .filter((key) => !keys.some((other) => other.startsWith(`${key}/`)))
+    .map((key) => key.split("/").slice(1).join(TAXON_PATH_SEPARATOR))
+    .sort()
+    .join(BRANCH_SEPARATOR);
 }
 
 export function findTaxonNode(root: TaxonNode, path: string[] | null): TaxonNode | null {

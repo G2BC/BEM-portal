@@ -57,6 +57,10 @@ export default function ExplorePage() {
             speciesHref={dashboard.speciesHref}
             filtered={dashboard.activeFilters.length > 0}
             onDownloadTable={dashboard.downloadTable}
+            expanded={dashboard.expanded}
+            onExpandedChange={dashboard.setExpanded}
+            onLeave={dashboard.saveScroll}
+            savedScroll={dashboard.savedScroll}
           />
           <YearSwarm {...dashboard} />
           <div className="grid gap-6 lg:grid-cols-2">

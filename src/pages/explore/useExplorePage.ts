@@ -6,8 +6,15 @@ import { translateCountryName } from "@/utils/translateCountryName";
 import { useQuery } from "@tanstack/react-query";
 import { useCallback, useMemo, useState } from "react";
 import { useTranslation } from "react-i18next";
-import { useParams } from "react-router";
-import { EMPTY_FILTERS, TAXON_RANK_KEYS } from "./constants";
+import { useLocation, useNavigationType, useParams, useSearchParams } from "react-router";
+import {
+  EMPTY_FILTERS,
+  INITIAL_EXPANDED,
+  ROOT_KEY,
+  SCROLL_STORAGE_PREFIX,
+  TAXON_RANK_KEYS,
+  TREE_PARAMS,
+} from "./constants";
 import { SITE_URL } from "@/components/data-viz/constants";
 import {
   buildCsv,
@@ -30,12 +37,33 @@ import {
   exploreSearchParams,
   filterSpecies,
   findTaxonNode,
+  formatBranchesParam,
+  formatTaxonParam,
   isNewCombination,
+  parseBranchesParam,
+  parseTaxonParam,
   taxonNameText,
   yearExtent,
 } from "./utils";
 
 const FILTER_KEYS = Object.keys(EMPTY_FILTERS) as DashboardFilterKey[];
+
+/** Narrower than this, the tree opens at the phyla only; it scrolls sideways as it grows. */
+const NARROW_WIDTH = 640;
+
+export interface SavedScroll {
+  y: number;
+  treeX: number;
+}
+
+function readSavedScroll(key: string): SavedScroll | null {
+  try {
+    const saved = JSON.parse(sessionStorage.getItem(SCROLL_STORAGE_PREFIX + key) ?? "null");
+    return saved && Number.isFinite(saved.y) && Number.isFinite(saved.treeX) ? saved : null;
+  } catch {
+    return null;
+  }
+}
 
 export function useExplorePage() {
   const { t } = useTranslation();
@@ -49,30 +77,112 @@ export function useExplorePage() {
     staleTime: 1000 * 60 * 30,
   });
 
-  const [filters, setFilters] = useState<DashboardFilters>(EMPTY_FILTERS);
+  const [localFilters, setLocalFilters] = useState<DashboardFilters>(EMPTY_FILTERS);
+  const [searchParams, setSearchParams] = useSearchParams();
+  const location = useLocation();
+  const navigationType = useNavigationType();
 
   const allSpecies = useMemo(() => query.data?.species ?? [], [query.data]);
   const fullYears = useMemo(() => yearExtent(allSpecies), [allSpecies]);
 
+  // The tree state lives in the URL (replace, never push), so Back from a species page
+  // returns to the same group with the same branches open.
+  const fullTree = useMemo(() => buildTaxonTree(allSpecies), [allSpecies]);
+  const taxonParam = searchParams.get(TREE_PARAMS.node);
+  const branchesParam = searchParams.get(TREE_PARAMS.branches);
+  const taxonFilter = useMemo(() => parseTaxonParam(taxonParam, fullTree), [taxonParam, fullTree]);
+  const filters = useMemo(
+    () => ({ ...localFilters, taxon: taxonFilter }),
+    [localFilters, taxonFilter]
+  );
+
+  const [defaultExpanded] = useState(
+    () =>
+      new Set(
+        typeof window !== "undefined" && window.innerWidth < NARROW_WIDTH
+          ? [ROOT_KEY]
+          : INITIAL_EXPANDED
+      )
+  );
+  const expanded = useMemo(
+    () =>
+      (branchesParam === null ? null : parseBranchesParam(branchesParam, fullTree)) ??
+      defaultExpanded,
+    [branchesParam, fullTree, defaultExpanded]
+  );
+
+  const updateParams = useCallback(
+    (update: (_params: URLSearchParams) => void) =>
+      setSearchParams(
+        (current) => {
+          const next = new URLSearchParams(current);
+          update(next);
+          return next;
+        },
+        { replace: true }
+      ),
+    [setSearchParams]
+  );
+
+  const setExpanded = useCallback(
+    (next: Set<string>) =>
+      updateParams((params) => params.set(TREE_PARAMS.branches, formatBranchesParam(next))),
+    [updateParams]
+  );
+
+  /** A new selected group starts from a clean slate: only its own subgroups are open. */
+  const setTaxon = useCallback(
+    (path: string[] | null) =>
+      updateParams((params) => {
+        if (path?.length) params.set(TREE_PARAMS.node, formatTaxonParam(path));
+        else params.delete(TREE_PARAMS.node);
+        params.set(TREE_PARAMS.branches, "");
+      }),
+    [updateParams]
+  );
+
+  /** Saved when leaving for a species page; restored when Back returns to this entry. */
+  const saveScroll = useCallback(
+    (treeX: number) => {
+      try {
+        sessionStorage.setItem(
+          SCROLL_STORAGE_PREFIX + location.key,
+          JSON.stringify({ y: window.scrollY, treeX } satisfies SavedScroll)
+        );
+      } catch {
+        // Storage full or blocked: Back then opens at the top, as before.
+      }
+    },
+    [location.key]
+  );
+  const savedScroll = useMemo(
+    () => (navigationType === "POP" ? readSavedScroll(location.key) : null),
+    [navigationType, location.key]
+  );
+
   const setFilter = useCallback(
     <K extends DashboardFilterKey>(key: K, value: DashboardFilters[K]) => {
-      setFilters((current) => {
+      if (key === "taxon") {
+        setTaxon(value as string[] | null);
+        return;
+      }
+      setLocalFilters((current) => {
         let next = value;
         // The full period is not a filter: only a narrowed range becomes a chip.
         if (key === "years" && value && fullYears) {
           const [from, to] = value as [number, number];
           if (from <= fullYears[0] && to >= fullYears[1]) next = null as DashboardFilters[K];
         }
-        if (key === "taxon" && Array.isArray(value) && value.length === 0) {
-          next = null as DashboardFilters[K];
-        }
         return { ...current, [key]: next };
       });
     },
-    [fullYears]
+    [fullYears, setTaxon]
   );
 
-  const clearFilters = useCallback(() => setFilters(EMPTY_FILTERS), []);
+  const clearFilters = useCallback(() => {
+    setLocalFilters(EMPTY_FILTERS);
+    if (taxonFilter) setTaxon(null);
+  }, [taxonFilter, setTaxon]);
 
   const selected = useMemo(() => filterSpecies(allSpecies, filters), [allSpecies, filters]);
 
@@ -309,6 +419,10 @@ export function useExplorePage() {
     crossFiltered,
     kpis,
     taxonomy,
+    expanded,
+    setExpanded,
+    saveScroll,
+    savedScroll,
     explore,
     speciesHref,
     habitatLabel,
