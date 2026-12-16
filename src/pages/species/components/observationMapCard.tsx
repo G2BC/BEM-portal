@@ -5,11 +5,11 @@ import type { IObservation } from "@/api/species/types/IObservation";
 import {
   INATURALIST_NEEDS_ID_COLOR,
   INATURALIST_RESEARCH_COLOR,
-  ObservationPopup,
   SOURCE_COLORS,
   getObservationColor,
   isINaturalistResearchObservation,
-} from "@/components/observation-popup";
+} from "@/components/observation-colors";
+import { ObservationPopup } from "@/components/observation-popup";
 import { Card, CardContent } from "@/components/ui/card";
 import { Dialog, DialogContent, DialogTitle } from "@/components/ui/dialog";
 import { useQuery } from "@tanstack/react-query";

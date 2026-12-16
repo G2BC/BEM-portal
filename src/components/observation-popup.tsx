@@ -1,45 +1,19 @@
-import type { IObservation } from "@/api/species/types/IObservation";
 import { Card, CardContent, CardFooter } from "@/components/ui/card";
 import { useTranslation } from "react-i18next";
+import { getObservationColor, type ObservationPopupData } from "./observation-colors";
 
-export const SOURCE_COLORS = {
-  mushroom_observer: "#f59e0b",
-  specieslink: "#60a5fa",
-  bold: "#f9a8d4",
-} as const;
+interface ObservationPopupProps {
+  obs: ObservationPopupData;
+  /** Shown in italics above the source, for maps that mix species. */
+  speciesName?: string;
+  /** Text colour of the source name and link, when the mark colour is too light to read. */
+  textColor?: string;
+}
 
-export const INATURALIST_NEEDS_ID_COLOR = "#E0E000";
-export const INATURALIST_RESEARCH_COLOR = "#75AC00";
-
-/** The fields a popup and the colour helpers need, shared by every observation map. */
-export type ObservationPopupData = Pick<
-  IObservation,
-  "source" | "quality_grade" | "observed_on" | "photo_url" | "url" | "location_obscured"
->;
-
-export const isINaturalistResearchGrade = (qualityGrade: string | null) =>
-  qualityGrade === "research" || qualityGrade === "research_grade";
-
-export const isINaturalistResearchObservation = (
-  obs: Pick<IObservation, "source" | "quality_grade">
-) => obs.source === "inaturalist" && isINaturalistResearchGrade(obs.quality_grade);
-
-export const getObservationColor = (obs: Pick<IObservation, "source" | "quality_grade">) => {
-  if (isINaturalistResearchObservation(obs)) {
-    return INATURALIST_RESEARCH_COLOR;
-  }
-
-  if (obs.source === "inaturalist") {
-    return INATURALIST_NEEDS_ID_COLOR;
-  }
-
-  return SOURCE_COLORS[obs.source] ?? "#6b7280";
-};
-
-export function ObservationPopup({ obs }: { obs: ObservationPopupData }) {
+export function ObservationPopup({ obs, speciesName, textColor }: ObservationPopupProps) {
   const { t, i18n } = useTranslation();
   const sourceName = t(`species_page.observations.source_${obs.source}`);
-  const sourceColor = getObservationColor(obs);
+  const sourceColor = textColor ?? getObservationColor(obs);
   const formattedDate = obs.observed_on
     ? new Date(obs.observed_on + "T00:00:00").toLocaleDateString(i18n.language, {
         day: "2-digit",
@@ -59,6 +33,7 @@ export function ObservationPopup({ obs }: { obs: ObservationPopupData }) {
         <img src={obs.photo_url} alt="" className="h-28 w-full object-cover" loading="lazy" />
       )}
       <CardContent className="px-3 pt-1.5 pb-2 space-y-1">
+        {speciesName && <p className="text-[13px] font-semibold italic">{speciesName}</p>}
         <p className="text-xs font-semibold" style={{ color: sourceColor }}>
           {sourceName}
         </p>

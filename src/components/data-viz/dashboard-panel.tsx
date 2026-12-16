@@ -23,6 +23,8 @@ interface DashboardPanelProps {
   onDownloadTable?: (_spec: TableSpec, _format: DownloadFormat) => void;
   children: ReactNode;
   className?: string;
+  /** Heading level of the title; 3 under a page section, 2 when panels are the sections. */
+  headingLevel?: 2 | 3;
 }
 
 export function DashboardPanel({
@@ -35,11 +37,13 @@ export function DashboardPanel({
   onDownloadTable,
   children,
   className,
+  headingLevel = 3,
 }: DashboardPanelProps) {
   const { t } = useTranslation();
   const [showTable, setShowTable] = useState(false);
   const titleId = useId();
   const dark = tone === "dark";
+  const Heading = headingLevel === 2 ? "h2" : "h3";
 
   return (
     <section
@@ -52,9 +56,9 @@ export function DashboardPanel({
     >
       <div className="mb-4 flex flex-wrap items-start justify-between gap-x-4 gap-y-3">
         <div className="min-w-0 flex-1 basis-64">
-          <h3 id={titleId} className="text-xl font-bold leading-tight">
+          <Heading id={titleId} className="text-xl font-bold leading-tight">
             {title}
-          </h3>
+          </Heading>
           {description && (
             <p
               className={cn(

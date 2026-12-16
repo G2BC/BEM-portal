@@ -274,11 +274,129 @@
       }
     },
     "distribution_page": {
-      "instructions": "Click a BEM category to view the Brazilian states where these mushrooms may occur.",
-      "error": "Distribution statistics could not be loaded.",
-      "no_records": "No geographical records found for this category.",
-      "occurrences_one": "{{count}} occurrence",
-      "occurrences_other": "{{count}} occurrences"
+      "title": "Distribution Map",
+      "description": "In which Brazilian states BEM species have been recorded, and where the observations and collection records are. Click a state, a category or a decade: both maps and the three charts then show only the selected species.",
+      "loading": "Loading the map data…",
+      "error": "The map data could not be loaded.",
+      "retry": "Try again",
+      "empty": "There are no published species to show on the map yet.",
+      "or": "or",
+      "no_state": "No state recorded",
+      "species_count_one": "{{value}} species",
+      "species_count_other": "{{value}} species",
+      "geometry_source": "State boundaries: IBGE, Malhas Territoriais.",
+      "filters": {
+        "label": "Active filters",
+        "hint": "No active filters. Click a state, a category or a decade.",
+        "none": "No active filters.",
+        "remove": "Remove filter:",
+        "of_total": "of {{total}} species",
+        "clear": "Clear filters",
+        "dimension": {
+          "uf": "State",
+          "bem": "Category",
+          "decade": "Decade"
+        }
+      },
+      "tip": {
+        "of_total": "of {{total}} in total",
+        "share": "{{share}} of the state's {{base}} species",
+        "click": "Click to filter.",
+        "active": "Active filter. Click to remove."
+      },
+      "choropleth": {
+        "title": "Species per state",
+        "title_share": "Share of {{bem}} in each state",
+        "description": "Number of species with a recorded occurrence in each state. A species may occur in several states.",
+        "description_share": "Percentage of each state's species that are {{bem}}, given the other active filters.",
+        "aria": "Map of the Brazilian states. Each state is a filter button.",
+        "state_aria_share": "{{state}}: {{share}} of the state's species are {{bem}}.",
+        "legend": "Species per state",
+        "legend_share": "Share of {{bem}} among the state's species",
+        "zero": "No species",
+        "zero_share": "0% or no species",
+        "no_state_chip": "No state recorded: {{value}}",
+        "no_state_title": "BEM species with no recorded state of occurrence. Click to filter."
+      },
+      "points": {
+        "title": "Occurrence points",
+        "description": "Observations from iNaturalist and Mushroom Observer and collection records from speciesLink and BOLD. Groups open as you zoom in.",
+        "sources": "Sources",
+        "basemap": "Base map",
+        "basemap_vector": "State outlines",
+        "basemap_osm": "OpenStreetMap",
+        "caption": "Points of the species that occur in {{states}}, across Brazil",
+        "caption_no_state": "Points of the species with no recorded state, across Brazil",
+        "no_state_short": "no recorded state",
+        "map_aria": "Map of occurrence points",
+        "attribution_ibge": "State boundaries: IBGE",
+        "fullscreen_enter": "View full screen",
+        "fullscreen_exit": "Exit full screen",
+        "thousands": "{{value}}k",
+        "cluster_aria_one": "Group of {{value}} point. Zoom in to see it.",
+        "cluster_aria_other": "Group of {{value}} points. Zoom in to see them.",
+        "area_aria_one": "{{value}} record of {{species}} in an approximate area",
+        "area_aria_other": "{{value}} records of {{species}} in an approximate area",
+        "marker_title": "{{species}}, {{source}}",
+        "marker_title_obscured": "{{species}}, {{source}}, approximate location",
+        "legend_research": "iNaturalist, research grade",
+        "legend_needs_id": "iNaturalist, needs ID",
+        "legend_obscured": "Approximate location ({{value}})",
+        "legend_areas": "Approximate areas of threatened species ({{value}} records)",
+        "loading": "Loading the points…",
+        "error": "The occurrence points could not be loaded.",
+        "empty": "There are no occurrence points yet. They appear after the syncs with the sources.",
+        "empty_filtered": "No points for the selected species and sources.",
+        "details_loading": "Loading details…",
+        "details_error": "Details unavailable.",
+        "table_title": "Occurrence points",
+        "note_obscured": "Approximate location = yes: the source made the coordinate imprecise on purpose; do not use it as an exact locality.",
+        "policy": {
+          "hide_threatened": "Points of threatened species (IUCN categories CR, EN and VU) are not shown.",
+          "round": "Points of threatened species (IUCN categories CR, EN and VU) are shown at an approximate location.",
+          "clusters_only": "Threatened species (IUCN categories CR, EN and VU) appear only as approximate areas, without individual points."
+        }
+      },
+      "charts": {
+        "title": "Charts linked to the maps",
+        "description": "The three charts and the two maps share the same filters. Values of one dimension add up (state A or B); different dimensions combine (state A and category BEM5). The grey bar shows the whole collection."
+      },
+      "categories": {
+        "title": "Species per BEM category",
+        "description": "Click a category to filter. With a category selected, the map shows its share in each state.",
+        "aria": "BEM categories. Each row is a filter button."
+      },
+      "mosaic": {
+        "title": "State mosaic",
+        "description": "One square per state, all the same size, roughly where the state is on the map. The number is the species total and the bar shows the share of each BEM category.",
+        "aria": "States. Each square is a filter button.",
+        "table_title": "Species per state and BEM category"
+      },
+      "decades": {
+        "title": "Species described per decade",
+        "description": "Year of valid publication of the accepted name. Click a decade to filter; with the keyboard, use the arrow keys to move between decades.",
+        "scroll_hint": "Swipe the chart sideways to see every decade.",
+        "aria": "Species described per decade. Each column is a filter button."
+      },
+      "table": {
+        "state": "State",
+        "uf": "UF",
+        "species": "Species",
+        "base": "Species of the state",
+        "share": "Share of {{bem}} (%)",
+        "category": "Category",
+        "full": "Whole collection",
+        "decade": "Decade",
+        "id": "ID",
+        "species_name": "Species",
+        "lat": "Latitude",
+        "lon": "Longitude",
+        "source": "Source",
+        "quality": "Quality",
+        "obscured": "Approximate location",
+        "yes": "yes",
+        "no": "no"
+      }
     },
     "explore_page": {
       "input_placeholder": "Species",

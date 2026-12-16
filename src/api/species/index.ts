@@ -15,6 +15,7 @@ import type {
   UpdateSpeciesPhotoPayload,
 } from "./types/ISpeciesPhotoManagement";
 import type { IObservationList } from "./types/IObservation";
+import type { IOccurrencePointDetail, IOccurrencePoints } from "./types/IOccurrencePoints";
 import type {
   CleanupTmpUploadsResponse,
   SpeciesChangeRequest,
@@ -84,13 +85,6 @@ export interface IDashboardStatistics {
   habitats: IDashboardLookup[];
 }
 
-export interface IDistributionOccurrenceStatistics {
-  [distribution: string]: {
-    occurrences_count: number;
-    classifications_count: Record<string, number>;
-  };
-}
-
 export const searchEspecies = async ({
   search,
   bem,
@@ -129,17 +123,6 @@ export const fetchSpeciesStatistics = async (
   return resposta.data;
 };
 
-export const fetchDistributionOccurrenceStatistics = async (
-  signal?: AbortController["signal"]
-): Promise<IDistributionOccurrenceStatistics> => {
-  const resposta: AxiosResponse<IDistributionOccurrenceStatistics> = await API.get(
-    "/species/distribution-statistics",
-    { signal }
-  );
-
-  return resposta.data;
-};
-
 export const fetchDashboardStatistics = async (
   signal?: AbortController["signal"]
 ): Promise<IDashboardStatistics> => {
@@ -150,6 +133,29 @@ export const fetchDashboardStatistics = async (
 
   return resposta.data;
 };
+
+export const fetchOccurrencePoints = async (
+  signal?: AbortController["signal"]
+): Promise<IOccurrencePoints> => {
+  const resposta: AxiosResponse<IOccurrencePoints> = await API.get("/species/occurrence-points", {
+    signal,
+  });
+
+  return resposta.data;
+};
+
+/** Popup details of one point; a 404 (point hidden since the list was cached) stays silent. */
+export const fetchOccurrencePointDetail = async (
+  id: number,
+  signal?: AbortController["signal"]
+): Promise<IOccurrencePointDetail> =>
+  runWithSilencedApiErrors(async () => {
+    const resposta: AxiosResponse<IOccurrencePointDetail> = await API.get(
+      `/species/occurrence-points/${id}`,
+      { signal }
+    );
+    return resposta.data;
+  });
 
 export const selectDistributions = async (signal?: AbortController["signal"]) => {
   const resposta: AxiosResponse<IDistribution[]> = await API.get("/species/options/distributions", {

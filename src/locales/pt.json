@@ -274,11 +274,129 @@
       }
     },
     "distribution_page": {
-      "instructions": "Clique em uma categoria BEM para visualizar os estados onde esses cogumelos podem ocorrer no Brasil.",
-      "error": "Não foi possível carregar as estatísticas de distribuição.",
-      "no_records": "Nenhum registro geográfico encontrado para esta categoria.",
-      "occurrences_one": "{{count}} ocorrência",
-      "occurrences_other": "{{count}} ocorrências"
+      "title": "Mapa de Distribuição",
+      "description": "Em quais estados brasileiros as espécies do BEM foram registradas, e onde estão as observações e os registros de coleções. Clique em um estado, uma categoria ou uma década: os dois mapas e os três gráficos passam a mostrar só as espécies selecionadas.",
+      "loading": "Carregando os dados do mapa…",
+      "error": "Não foi possível carregar os dados do mapa.",
+      "retry": "Tentar novamente",
+      "empty": "Ainda não há espécies publicadas para mostrar no mapa.",
+      "or": "ou",
+      "no_state": "Sem registro de estado",
+      "species_count_one": "{{value}} espécie",
+      "species_count_other": "{{value}} espécies",
+      "geometry_source": "Limites estaduais: IBGE, Malhas Territoriais.",
+      "filters": {
+        "label": "Filtros ativos",
+        "hint": "Nenhum filtro ativo. Clique em um estado, em uma categoria ou em uma década.",
+        "none": "Nenhum filtro ativo.",
+        "remove": "Remover filtro:",
+        "of_total": "de {{total}} espécies",
+        "clear": "Limpar filtros",
+        "dimension": {
+          "uf": "Estado",
+          "bem": "Categoria",
+          "decade": "Década"
+        }
+      },
+      "tip": {
+        "of_total": "de {{total}} no total",
+        "share": "{{share}} das {{base}} espécies do estado",
+        "click": "Clique para filtrar.",
+        "active": "Filtro ativo. Clique para remover."
+      },
+      "choropleth": {
+        "title": "Espécies por estado",
+        "title_share": "Participação de {{bem}} em cada estado",
+        "description": "Número de espécies com ocorrência registrada em cada estado. Uma espécie pode ocorrer em vários estados.",
+        "description_share": "Porcentagem das espécies de cada estado que são {{bem}}, considerando os outros filtros ativos.",
+        "aria": "Mapa dos estados do Brasil. Cada estado é um botão de filtro.",
+        "state_aria_share": "{{state}}: {{share}} das espécies do estado são {{bem}}.",
+        "legend": "Espécies por estado",
+        "legend_share": "Participação de {{bem}} nas espécies do estado",
+        "zero": "Nenhuma espécie",
+        "zero_share": "0% ou sem espécies",
+        "no_state_chip": "Sem registro: {{value}}",
+        "no_state_title": "Espécies do BEM sem estado de ocorrência registrado. Clique para filtrar."
+      },
+      "points": {
+        "title": "Pontos de ocorrência",
+        "description": "Observações do iNaturalist e do Mushroom Observer e registros de coleções do speciesLink e do BOLD. Os grupos se abrem ao aproximar o mapa.",
+        "sources": "Fontes",
+        "basemap": "Mapa de fundo",
+        "basemap_vector": "Contorno dos estados",
+        "basemap_osm": "OpenStreetMap",
+        "caption": "Pontos das espécies que ocorrem em {{states}}, em todo o Brasil",
+        "caption_no_state": "Pontos das espécies sem estado registrado, em todo o Brasil",
+        "no_state_short": "sem estado registrado",
+        "map_aria": "Mapa de pontos de ocorrência",
+        "attribution_ibge": "Limites estaduais: IBGE",
+        "fullscreen_enter": "Ver em tela cheia",
+        "fullscreen_exit": "Sair da tela cheia",
+        "thousands": "{{value}} mil",
+        "cluster_aria_one": "Grupo de {{value}} ponto. Aproxime para ver.",
+        "cluster_aria_other": "Grupo de {{value}} pontos. Aproxime para ver.",
+        "area_aria_one": "{{value}} registro de {{species}} em área aproximada",
+        "area_aria_other": "{{value}} registros de {{species}} em área aproximada",
+        "marker_title": "{{species}}, {{source}}",
+        "marker_title_obscured": "{{species}}, {{source}}, localização aproximada",
+        "legend_research": "iNaturalist, grau de pesquisa",
+        "legend_needs_id": "iNaturalist, aguardando identificação",
+        "legend_obscured": "Localização aproximada ({{value}})",
+        "legend_areas": "Áreas aproximadas de espécies ameaçadas ({{value}} registros)",
+        "loading": "Carregando os pontos…",
+        "error": "Não foi possível carregar os pontos de ocorrência.",
+        "empty": "Ainda não há pontos de ocorrência. Eles aparecem depois das sincronizações com as fontes.",
+        "empty_filtered": "Nenhum ponto para as espécies e fontes selecionadas.",
+        "details_loading": "Carregando detalhes…",
+        "details_error": "Detalhes indisponíveis.",
+        "table_title": "Pontos de ocorrência",
+        "note_obscured": "Localização aproximada = sim: a fonte tornou a coordenada imprecisa de propósito; não use como localidade exata.",
+        "policy": {
+          "hide_threatened": "Os pontos de espécies ameaçadas (categorias CR, EN e VU da IUCN) não são exibidos.",
+          "round": "Os pontos de espécies ameaçadas (categorias CR, EN e VU da IUCN) aparecem com localização aproximada.",
+          "clusters_only": "Espécies ameaçadas (categorias CR, EN e VU da IUCN) aparecem só como áreas aproximadas, sem pontos individuais."
+        }
+      },
+      "charts": {
+        "title": "Gráficos ligados aos mapas",
+        "description": "Os três gráficos e os dois mapas compartilham os mesmos filtros. Valores de uma mesma dimensão se somam (estado A ou B); dimensões diferentes se combinam (estado A e categoria BEM5). A barra cinza mostra o total da coleção."
+      },
+      "categories": {
+        "title": "Espécies por categoria BEM",
+        "description": "Clique em uma categoria para filtrar. Com uma categoria selecionada, o mapa mostra a participação dela em cada estado.",
+        "aria": "Categorias BEM. Cada linha é um botão de filtro."
+      },
+      "mosaic": {
+        "title": "Mosaico dos estados",
+        "description": "Um quadrado por estado, todos do mesmo tamanho, na posição aproximada do mapa. O número é o total de espécies e a barra mostra a proporção de cada categoria BEM.",
+        "aria": "Estados. Cada quadrado é um botão de filtro.",
+        "table_title": "Espécies por estado e categoria BEM"
+      },
+      "decades": {
+        "title": "Espécies descritas por década",
+        "description": "Ano de publicação válida do nome aceito. Clique em uma década para filtrar; pelo teclado, use as setas para mudar de década.",
+        "scroll_hint": "Deslize o gráfico para o lado para ver todas as décadas.",
+        "aria": "Espécies descritas por década. Cada coluna é um botão de filtro."
+      },
+      "table": {
+        "state": "Estado",
+        "uf": "UF",
+        "species": "Espécies",
+        "base": "Espécies do estado",
+        "share": "Participação de {{bem}} (%)",
+        "category": "Categoria",
+        "full": "Total na coleção",
+        "decade": "Década",
+        "id": "ID",
+        "species_name": "Espécie",
+        "lat": "Latitude",
+        "lon": "Longitude",
+        "source": "Fonte",
+        "quality": "Qualidade",
+        "obscured": "Localização aproximada",
+        "yes": "sim",
+        "no": "não"
+      }
     },
     "explore_page": {
       "input_placeholder": "Espécie",
