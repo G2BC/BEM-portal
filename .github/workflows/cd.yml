@@ -7,41 +7,91 @@ on:
     inputs:
       tag:
         description: "Tag da release para build/push (ex: v1.8.6)"
-        required: true
+        required: false
         type: string
+      refresh:
+        description: Recompilar a versão em produção com as variáveis do Infisical
+        type: boolean
+        default: false
 
 permissions:
   contents: read
   packages: write
+  id-token: write
 
 jobs:
-  build-and-push:
+  debounce:
+    if: inputs.refresh && github.ref == 'refs/heads/main' && !inputs.tag
     runs-on: ubuntu-latest
+    permissions: {}
+    concurrency:
+      group: infisical-web-debounce
+      cancel-in-progress: true
     steps:
+      - run: sleep 30
+
+  deployed:
+    needs: debounce
+    runs-on: self-hosted
+    permissions: {}
+    outputs:
+      tag: ${{ steps.current.outputs.tag }}
+    steps:
+      - name: Read running release
+        id: current
+        env:
+          APP_IMAGE: ${{ vars.APP_IMAGE }}
+        run: |
+          image=$(docker inspect --format '{{.Config.Image}}' bem-portal)
+          tag=${image##*:}
+          if [[ "$image" != "${APP_IMAGE:-ghcr.io/g2bc/bem-portal}:$tag" || ! "$tag" =~ ^v[0-9]+\.[0-9]+\.[0-9]+$ ]]; then
+            echo "::error::Expected a running BEM-portal release tag."
+            exit 1
+          fi
+          echo "tag=$tag" >> "$GITHUB_OUTPUT"
+
+  build-and-push:
+    needs: deployed
+    if: >-
+      !cancelled() && (!inputs.refresh || needs.deployed.result == 'success')
+    concurrency:
+      group: web-image-publish
+      queue: max
+    runs-on: ubuntu-latest
+    environment: production
+    steps:
+      - name: Check Infisical configuration
+        if: ${{ !vars.INFISICAL_IDENTITY_ID }}
+        run: |
+          echo "::error::Configure INFISICAL_IDENTITY_ID in the production environment."
+          exit 1
+
       - uses: actions/checkout@v4
         with:
           fetch-depth: 0
 
       - name: Resolve release tag
         id: meta
+        env:
+          TAG: ${{ needs.deployed.outputs.tag || inputs.tag || github.event.release.tag_name }}
         run: |
-          if [ "${GITHUB_EVENT_NAME}" = "workflow_dispatch" ]; then
-            TAG="${{ github.event.inputs.tag }}"
-          else
-            TAG="${{ github.event.release.tag_name }}"
+          if [[ ! "$TAG" =~ ^[a-zA-Z0-9_][a-zA-Z0-9_.-]{0,127}$ ]] || ! git show-ref --verify --quiet "refs/tags/$TAG"; then
+            echo "::error::Invalid or missing release tag."
+            exit 1
           fi
           echo "tag=${TAG}" >> "$GITHUB_OUTPUT"
 
       - name: Save release metadata artifact
         run: |
           mkdir -p release-meta
+          echo "${{ inputs.refresh || false }}" > release-meta/refresh.txt
           echo "${{ steps.meta.outputs.tag }}" > release-meta/tag.txt
 
       - name: Upload release metadata artifact
         uses: actions/upload-artifact@v4
         with:
           name: release-meta
-          path: release-meta/tag.txt
+          path: release-meta/
           if-no-files-found: error
 
       - name: Normalize GHCR owner
@@ -51,7 +101,7 @@ jobs:
           echo "owner=${OWNER}" >> "$GITHUB_OUTPUT"
 
       - name: Checkout release tag
-        run: git checkout -f "${{ steps.meta.outputs.tag }}"
+        run: git checkout --detach "refs/tags/${{ steps.meta.outputs.tag }}"
 
       - name: Set up Buildx
         uses: docker/setup-buildx-action@v3
@@ -63,15 +113,36 @@ jobs:
           username: ${{ github.actor }}
           password: ${{ secrets.GITHUB_TOKEN }}
 
+      - name: Load production variables from Infisical
+        uses: Infisical/secrets-action@d2e351f16c6ca20d17c85e6c992e04bdeb64e87d # v1.0.18
+        with:
+          method: oidc
+          identity-id: ${{ vars.INFISICAL_IDENTITY_ID }}
+          domain: https://app.infisical.com
+          project-id: 32245fcb-b952-4e2e-aa01-e063bc673993
+          env-slug: prod
+          secret-path: /
+          recursive: false
+          include-imports: false
+          export-type: file
+          # This action appends the path to GITHUB_WORKSPACE.
+          file-output-path: /.env.production
+
       - name: Build and Push Image
         uses: docker/build-push-action@v6
         with:
           context: .
           file: ./Dockerfile
           push: true
+          # BuildKit does not invalidate its cache when secret values change.
+          no-cache-filters: build
+          build-args: REQUIRE_PRODUCTION_ENV=true
+          secret-files: production_env=.env.production
           tags: |
             ghcr.io/${{ steps.image_meta.outputs.owner }}/bem-portal:${{ steps.meta.outputs.tag }}
-            ghcr.io/${{ steps.image_meta.outputs.owner }}/bem-portal:${{ github.sha }}
-            ghcr.io/${{ steps.image_meta.outputs.owner }}/bem-portal:latest
-          build-args: |
-            DOTENV_KEY=${{ secrets.DOTENV_KEY }}
+            ${{ !inputs.refresh && format('ghcr.io/{0}/bem-portal:{1}', steps.image_meta.outputs.owner, github.sha) || '' }}
+            ${{ !inputs.refresh && format('ghcr.io/{0}/bem-portal:latest', steps.image_meta.outputs.owner) || '' }}
+
+      - name: Remove temporary production file
+        if: always()
+        run: rm -f -- .env.production
