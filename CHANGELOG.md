@@ -1,3 +1,10 @@
+## [1.11.3](https://github.com/G2BC/BEM-portal/compare/v1.11.2...v1.11.3) (2026-12-17)
+
+
+### Bug Fixes
+
+* configura chave da CARTO no mapa de observações ([1dfae95](https://github.com/G2BC/BEM-portal/commit/1dfae955e155942a9b9a628007172821cb9be189))
+
 ## [1.11.2](https://github.com/G2BC/BEM-portal/compare/v1.11.1...v1.11.2) (2026-12-17)
 
 
