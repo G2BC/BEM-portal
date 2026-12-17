@@ -1,3 +1,10 @@
+## [1.11.2](https://github.com/G2BC/BEM-portal/compare/v1.11.1...v1.11.2) (2026-12-17)
+
+
+### Bug Fixes
+
+* preserve species taxonomy from the API and align Portuguese metadata ([4ea8a2b](https://github.com/G2BC/BEM-portal/commit/4ea8a2b871068b6901c4c657fd011602cbe60860))
+
 ## [1.11.1](https://github.com/G2BC/BEM-portal/compare/v1.11.0...v1.11.1) (2026-12-17)
 
 
