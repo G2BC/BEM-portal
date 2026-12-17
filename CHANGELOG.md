@@ -1,3 +1,10 @@
+## [1.11.1](https://github.com/G2BC/BEM-portal/compare/v1.11.0...v1.11.1) (2026-12-17)
+
+
+### Bug Fixes
+
+* update node version to 22 in release workflow ([592933e](https://github.com/G2BC/BEM-portal/commit/592933ee3fa3621f2ece31e565521af2f139d47c))
+
 # [1.11.0](https://github.com/G2BC/BEM-portal/compare/v1.10.2...v1.11.0) (2026-12-17)
 
 
