@@ -1,7 +1,18 @@
 import type { IDistribution } from "@/api/types/IDistribution";
 import type { IReference } from "@/api/types/IReference";
 
-interface Taxonomy {
+export interface TaxonomicName {
+  scientific_name: string;
+  authors: string | null;
+  is_brazilian_type_synonym: boolean;
+}
+
+export interface TaxonomyNomenclature {
+  synonyms: TaxonomicName[];
+  basionym: TaxonomicName | null;
+}
+
+export interface Taxonomy {
   authors: string | null;
   basionym: string | null;
   class_name?: string | null;
@@ -16,6 +27,7 @@ interface Taxonomy {
   specific_epithet?: string | null;
   synonyms: string | null;
   years_of_effective_publication: string | null;
+  nomenclature?: TaxonomyNomenclature | null;
 }
 
 export interface SpeciesLocalizedOption {
@@ -75,7 +87,7 @@ export interface ISpecie {
   photos: SpeciePhoto[];
   scientific_name: string;
   common_name?: string | null;
-  taxonomy?: Taxonomy;
+  taxonomy?: Taxonomy | null;
   species_characteristics?: SpeciesCharacteristics;
   mycobank_index_fungorum_id?: string | null;
   ncbi_taxonomy_id: number | null;

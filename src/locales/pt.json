@@ -40,7 +40,7 @@
       "join_us_section": {
         "title": "Junte-se a nós:",
         "subtitle": "Explore conosco o universo",
-        "subtitle_end": "dos cogumelos comestíveis brasileiros",
+        "subtitle_end": "dos cogumelos comestíveis do Brasil",
         "cta": "Cadastre-se"
       },
       "links": {
@@ -53,9 +53,9 @@
       "hero": {
         "title": {
           "first_block": "Cogumelos",
-          "second_block": "comestíveis brasileiros"
+          "second_block": "comestíveis do Brasil"
         },
-        "description": "Explore espécies, registros e informações científicas sobre os cogumelos comestíveis brasileiros",
+        "description": "Explore espécies, registros e informações científicas sobre os cogumelos comestíveis do Brasil",
         "cta": "Explorar espécies",
         "secondary_cta": "Ver mapa de distribuição"
       }
@@ -118,7 +118,7 @@
     },
     "register_page": {
       "title": "Crie sua conta",
-      "subtitle": "Explore e colabore sobre cogumelos comestíveis brasileiros com o BEM",
+      "subtitle": "Explore e colabore sobre cogumelos comestíveis do Brasil com o BEM",
       "name_label": "Nome completo",
       "name_placeholder": "Digite seu nome",
       "email_label": "E-mail",
@@ -271,6 +271,8 @@
         "infraspecific_taxon": "Táxon infraespecífico",
         "synonyms": "Sinônimos",
         "basionym": "Basiônimo",
+        "view_synonyms": "Ver sinônimos",
+        "hide_synonyms": "Ocultar sinônimos",
         "species": "Espécie",
         "authors": "Autores",
         "year_of_publication": "Ano da publicação",
@@ -939,7 +941,7 @@
     },
     "glossary_page": {
       "title": "Glossário",
-      "paragraph1": "Este glossário fornece definições e informações sobre a taxonomia, morfologia e distribuição de cogumelos comestíveis brasileiros, com foco nos dados integrados ao BEM. Se houver um termo que você acredita que deva ser incluído, entre em contato conosco.",
+      "paragraph1": "Este glossário fornece definições e informações sobre a taxonomia, morfologia e distribuição de cogumelos comestíveis do Brasil, com foco nos dados integrados ao BEM. Se houver um termo que você acredita que deva ser incluído, entre em contato conosco.",
       "paragraph2": "Os termos estão ordenados alfabeticamente entre todas as categorias. Categorias: [Morfologia] baseada em Vellinga (Flora Agaricina Neerlandica, Cap. 2 e 8); [Ecologia] baseada em Põlme et al. 2021 (FungalTraits); [Bioluminescência] baseada em Kaskova et al. 2017, Purtov et al. 2015 e literatura subsequente; [Coleta] baseada em Lodge et al. 2004 e nos padrões de nomenclatura da IAPT.",
       "paragraph3": "Clique em uma letra abaixo para navegar pelos termos de taxonomia e morfologia do Glossário BEM.",
       "morphology": "Morfologia",
@@ -1388,7 +1390,7 @@
       "title": "Orientação e Guia",
       "section_guidance_title": "Orientações por Seção",
       "intro": {
-        "text1": "O BEM coleta dados sobre cogumelos comestíveis brasileiros. Cada registro no sistema é um ponto de dado primário para consolidar informações taxonômicas, ecológicas, moleculares e de ocorrência. A qualidade e integridade de cada registro determinam diretamente o valor científico do banco de dados. Este guia explica como preencher todos os campos no registro de espécies. Ele é voltado para micologistas, naturalistas, biólogos moleculares e cientistas cidadãos que contribuem com observações. Todas as contribuições são revisadas por um curador antes da publicação. Leia este guia antes da sua primeira submissão.",
+        "text1": "O BEM coleta dados sobre cogumelos comestíveis do Brasil. Cada registro no sistema é um ponto de dado primário para consolidar informações taxonômicas, ecológicas, moleculares e de ocorrência. A qualidade e integridade de cada registro determinam diretamente o valor científico do banco de dados. Este guia explica como preencher todos os campos no registro de espécies. Ele é voltado para micologistas, naturalistas, biólogos moleculares e cientistas cidadãos que contribuem com observações. Todas as contribuições são revisadas por um curador antes da publicação. Leia este guia antes da sua primeira submissão.",
         "mandatory_note": "Campos marcados com ★ são obrigatórios — um registro sem eles não pode ser publicado."
       },
       "principles": {

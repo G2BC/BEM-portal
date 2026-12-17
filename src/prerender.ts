@@ -27,8 +27,8 @@ const ROUTES = [
 ];
 
 const TITLES: Record<string, string> = {
-  "/": "BEM - Banco de dados sobre cogumelos comestíveis brasileiros",
-  "/pt": "BEM - Banco de dados sobre cogumelos comestíveis brasileiros",
+  "/": "BEM - Banco de dados sobre cogumelos comestíveis do Brasil",
+  "/pt": "BEM - Banco de dados sobre cogumelos comestíveis do Brasil",
   "/pt/explorar": "Explorar espécies - BEM",
   "/pt/sobre": "Sobre o projeto - BEM",
   "/pt/publicacoes": "Publicações - BEM",
@@ -45,11 +45,11 @@ const TITLES: Record<string, string> = {
 };
 
 const DESCRIPTIONS: Record<string, string> = {
-  "/": "Plataforma de divulgação científica sobre cogumelos comestíveis brasileiros com informações taxonômicas, distribuição e publicações",
+  "/": "Plataforma de divulgação científica sobre cogumelos comestíveis do Brasil com informações taxonômicas, distribuição e publicações",
   "/pt":
-    "Plataforma de divulgação científica sobre cogumelos comestíveis brasileiros com informações taxonômicas, distribuição e publicações",
+    "Plataforma de divulgação científica sobre cogumelos comestíveis do Brasil com informações taxonômicas, distribuição e publicações",
   "/pt/explorar":
-    "Catálogo para explorar espécies de cogumelos comestíveis brasileiros por classificação e filtros",
+    "Catálogo para explorar espécies de cogumelos comestíveis do Brasil por classificação e filtros",
   "/pt/sobre": "Conheça objetivos, equipe e contexto científico do projeto BEM",
   "/pt/publicacoes": "Acesse publicações e referências científicas relacionadas ao projeto",
   "/pt/distribuicao": "Visualize a distribuição geográfica das espécies registradas",
