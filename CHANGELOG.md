@@ -1,3 +1,10 @@
+# [1.11.0](https://github.com/G2BC/BEM-portal/compare/v1.10.2...v1.11.0) (2026-12-17)
+
+
+### Features
+
+* migra BEM-portal do dotenv Vault para o Infisical ([39c4ac3](https://github.com/G2BC/BEM-portal/commit/39c4ac3650d9b417913a4ca01ef929dd9aa3d5ba))
+
 ## [1.10.2](https://github.com/G2BC/BEM-portal/compare/v1.10.1...v1.10.2) (2026-12-04)
 
 
