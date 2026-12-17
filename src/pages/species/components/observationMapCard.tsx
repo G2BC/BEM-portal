@@ -14,6 +14,11 @@ import { useIsMobile } from "@/hooks/use-is-mobile";
 
 const DEFAULT_CENTER: [number, number] = [20, 0];
 const DEFAULT_ZOOM = 2;
+const cartoApiKey = import.meta.env.VITE_CARTO_API_KEY?.trim();
+const cartoTileUrl =
+  "https://{s}.basemaps.cartocdn.com/light_all/{z}/{x}/{y}{r}.png" +
+  (cartoApiKey ? `?key=${encodeURIComponent(cartoApiKey)}` : "");
+
 const OBSERVATION_SOURCE_KEYS = [
   "inaturalist_research",
   "inaturalist_needs_id",
@@ -126,10 +131,7 @@ function MapContent({ observations }: { observations: IObservation[] }) {
       className="h-full w-full"
     >
       <FitBounds observations={observations} />
-      <TileLayer
-        url="https://{s}.basemaps.cartocdn.com/light_all/{z}/{x}/{y}{r}.png"
-        attribution='&copy; <a href="https://carto.com/">CARTO</a>'
-      />
+      <TileLayer url={cartoTileUrl} attribution='&copy; <a href="https://carto.com/">CARTO</a>' />
       {observations.map((obs) => (
         <CircleMarker
           key={obs.id}
