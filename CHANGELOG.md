@@ -1,3 +1,41 @@
+# [1.11.0](https://github.com/G2BC/BEM-portal/compare/v1.10.2...v1.11.0) (2026-12-17)
+
+
+### Features
+
+* migra BEM-portal do dotenv Vault para o Infisical ([39c4ac3](https://github.com/G2BC/BEM-portal/commit/39c4ac3650d9b417913a4ca01ef929dd9aa3d5ba))
+
+## [1.10.2](https://github.com/G2BC/BEM-portal/compare/v1.10.1...v1.10.2) (2026-12-04)
+
+
+### Bug Fixes
+
+* **BEM-69:** remove categorias P1 e P2 da legenda do mapa ([819df45](https://github.com/G2BC/BEM-portal/commit/819df459ce5d1fe84d964e07b73636f48687c483))
+* **portal:** atualiza tooltip e hover após carregar dados (BEM-69) ([1f569cc](https://github.com/G2BC/BEM-portal/commit/1f569cca4692ca9c49c98efb1c7a38280c1a8d54))
+* **portal:** traduz contagem de ocorrências no tooltip (BEM-69) ([1b91e1c](https://github.com/G2BC/BEM-portal/commit/1b91e1c4ae4c3ba4f558c085b6822d277bb1ac20))
+
+## [1.10.1](https://github.com/G2BC/BEM-portal/compare/v1.10.0...v1.10.1) (2026-11-09)
+
+
+### Bug Fixes
+
+* remove pinned curl version from Dockerfile ([c2794cc](https://github.com/G2BC/BEM-portal/commit/c2794ccbaf9a11dc71c47ac29849e577140c6344))
+
+# [1.10.0](https://github.com/G2BC/BEM-portal/compare/v1.9.0...v1.10.0) (2026-11-06)
+
+
+### Features
+
+* remove espaço em branco do docker ignore ([05a12a7](https://github.com/G2BC/BEM-portal/commit/05a12a7a9e656e65993282c3fae1e52369f0e40b))
+
+# [1.9.0](https://github.com/G2BC/BEM-portal/compare/v1.8.0...v1.9.0) (2026-09-15)
+
+
+### Features
+
+* add Denis as a contributor with updated bio and avatar ([ebac5ec](https://github.com/G2BC/BEM-portal/commit/ebac5ecb33e97b3d5b96f9e923a3405cf70a159d))
+* atualização de dados dos colaboradores ([15ee686](https://github.com/G2BC/BEM-portal/commit/15ee6868c475f1ca775f23e465e4479c8c21765d))
+
 # [1.8.0](https://github.com/G2BC/BEM-portal/compare/v1.7.0...v1.8.0) (2026-05-22)
 
 

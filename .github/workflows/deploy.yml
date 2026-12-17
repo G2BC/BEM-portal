@@ -19,6 +19,9 @@ permissions:
 jobs:
   deploy:
     name: Deploy on self-hosted runner
+    concurrency:
+      group: production-web
+      queue: max
     runs-on: self-hosted
     if: ${{ github.event_name == 'workflow_dispatch' || github.event.workflow_run.conclusion == 'success' }}
 
@@ -49,25 +52,28 @@ jobs:
           name: release-meta
           run-id: ${{ github.event.workflow_run.id }}
           github-token: ${{ secrets.GITHUB_TOKEN }}
-          path: /tmp/release-meta
+          path: ${{ runner.temp }}/release-meta-${{ github.run_id }}
 
       - name: Resolve deploy tag
         id: tag
+        env:
+          INPUT_TAG: ${{ inputs.tag }}
+          META_DIR: ${{ runner.temp }}/release-meta-${{ github.run_id }}
         working-directory: ${{ env.APP_DIR }}
         run: |
           if [ "${GITHUB_EVENT_NAME}" = "workflow_dispatch" ]; then
-            TAG="${{ github.event.inputs.tag }}"
+            TAG="$INPUT_TAG"
           else
-            if [ -f /tmp/release-meta/tag.txt ]; then
-              TAG="$(cat /tmp/release-meta/tag.txt)"
-            else
-              echo "Artifact de tag não encontrado para o run do CD."
+            TAG=$(cat "$META_DIR/tag.txt")
+            REFRESH=$(cat "$META_DIR/refresh.txt")
+            if [[ "$REFRESH" != true && "$REFRESH" != false ]]; then
+              echo "::error::Invalid refresh flag in release metadata."
               exit 1
             fi
           fi
 
-          if [ -z "$TAG" ]; then
-            echo "Nenhuma tag de deploy foi encontrada."
+          if [[ ! "$TAG" =~ ^[a-zA-Z0-9_][a-zA-Z0-9_.-]{0,127}$ ]]; then
+            echo "Tag inválida."
             exit 1
           fi
 
@@ -76,12 +82,20 @@ jobs:
             exit 1
           fi
 
+          if [[ "${REFRESH:-false}" == true ]]; then
+            running=$(docker inspect --format '{{.Config.Image}}' bem-portal)
+            if [[ "$running" != "${APP_IMAGE:-ghcr.io/g2bc/bem-portal}:$TAG" ]]; then
+              echo "::error::Production changed during the rebuild. Refusing to roll back."
+              exit 1
+            fi
+          fi
+
           echo "value=${TAG}" >> "$GITHUB_OUTPUT"
 
       - name: Checkout release tag on deployment directory
         working-directory: ${{ env.APP_DIR }}
         run: |
-          git checkout -f "${{ steps.tag.outputs.value }}"
+          git checkout -f --detach "refs/tags/${{ steps.tag.outputs.value }}"
 
       - name: Pull tagged image
         working-directory: ${{ env.APP_DIR }}

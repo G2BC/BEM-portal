@@ -62,7 +62,10 @@
     },
     "distribution_page": {
       "instructions": "Clique em uma categoria BEM para visualizar os estados onde esses cogumelos podem ocorrer no Brasil.",
-      "error": "Não foi possível carregar as estatísticas de distribuição."
+      "error": "Não foi possível carregar as estatísticas de distribuição.",
+      "no_records": "Nenhum registro geográfico encontrado para esta categoria.",
+      "occurrences_one": "{{count}} ocorrência",
+      "occurrences_other": "{{count}} ocorrências"
     },
     "explore_page": {
       "input_placeholder": "Espécie",
@@ -331,7 +334,7 @@
         }
       },
       "observations": {
-        "title": "Observações",
+        "title": "Observações e Coleções",
         "total": "{{count}} observação registrada",
         "total_plural": "{{count}} observações registradas",
         "source_inaturalist": "iNaturalist",
