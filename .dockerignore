@@ -10,5 +10,4 @@ dist
 *.crt
 .env*
 .flaskenv*
-!.env.project
-!.env.vault
+.infisical.yaml

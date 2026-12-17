@@ -66,7 +66,10 @@ const DESCRIPTIONS: Record<string, string> = {
   "/en/colaboradores": "Meet the people and institutions building BEM",
 };
 
-const BASE_URL = (process.env.VITE_SITE_URL ?? "https://bem.uneb.br").replace(/\/+$/, "");
+const BASE_URL = (import.meta.env.VITE_SITE_URL?.trim() || "https://bem.uneb.br").replace(
+  /\/+$/,
+  ""
+);
 
 const BREADCRUMB_LABELS = {
   pt: {

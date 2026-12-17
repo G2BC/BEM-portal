@@ -57,8 +57,6 @@ jobs:
           push: false
           load: true
           tags: bem-portal:${{ github.sha }}
-          build-args: |
-            DOTENV_KEY=${{ secrets.DOTENV_KEY }}
 
       - name: Install Trivy CLI
         run: curl -sfL https://raw.githubusercontent.com/aquasecurity/trivy/main/contrib/install.sh | sh -s -- -b /usr/local/bin

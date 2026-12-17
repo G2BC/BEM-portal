@@ -1,10 +1,7 @@
 import path from "path";
 import tailwindcss from "@tailwindcss/vite";
-import { config as loadDotenvVault } from "dotenv";
 import { defineConfig, loadEnv } from "vite";
 import react from "@vitejs/plugin-react";
-
-loadDotenvVault({ quiet: true });
 import sitemap from "vite-plugin-sitemap";
 import { vitePrerenderPlugin } from "vite-prerender-plugin";
 import { VitePWA } from "vite-plugin-pwa";
@@ -12,7 +9,13 @@ import svgr from "vite-plugin-svgr";
 
 // https://vite.dev/config/
 export default defineConfig(({ mode }) => {
-  const env = loadEnv(mode, process.cwd(), "");
+  const env = loadEnv(mode, process.cwd(), "VITE_");
+  if (process.env.REQUIRE_PRODUCTION_ENV === "true") {
+    const required = ["VITE_SITE_URL", "VITE_API_URL", "VITE_API_KEY", "VITE_ROBOTS"];
+    const missing = required.filter((key) => !env[key]?.trim());
+    if (missing.length) throw new Error(`Variáveis obrigatórias ausentes: ${missing.join(", ")}`);
+  }
+
   const isProd = mode === "production";
   const clarityId = env.VITE_CLARITY_ID?.trim();
   const localizedPublicSlugs = [
@@ -35,9 +38,16 @@ export default defineConfig(({ mode }) => {
     development: "http://localhost:5173",
   };
 
-  const site = (sites[mode as keyof typeof sites] ?? sites.development).replace(/\/+$/, "");
+  const site = (
+    env.VITE_SITE_URL?.trim() ||
+    sites[mode as keyof typeof sites] ||
+    sites.development
+  ).replace(/\/+$/, "");
 
   return {
+    define: {
+      "import.meta.env.VITE_ROBOTS": JSON.stringify(env.VITE_ROBOTS?.trim() || "noindex,nofollow"),
+    },
     plugins: [
       react(),
       tailwindcss(),

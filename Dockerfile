@@ -1,3 +1,4 @@
+# syntax=docker/dockerfile:1
 # BASE
 FROM node:22-alpine AS base
 
@@ -21,10 +22,10 @@ CMD ["npm", "run", "dev", "--", "--host", "0.0.0.0", "--port", "5173"]
 # BUILD
 FROM base AS build
 ENV NODE_ENV=production
+ARG REQUIRE_PRODUCTION_ENV=false
 
-ARG DOTENV_KEY
-
-RUN DOTENV_KEY=${DOTENV_KEY} npm run build
+RUN --mount=type=secret,id=production_env,target=/app/.env.production \
+    npm run build
 
 # PROD
 FROM nginx:1.29.3-alpine-slim AS prod
