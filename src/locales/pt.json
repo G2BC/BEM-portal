@@ -273,8 +273,6 @@
         "basionym": "Basiônimo",
         "view_synonyms": "Ver sinônimos",
         "hide_synonyms": "Ocultar sinônimos",
-        "no_synonyms": "Nenhum sinônimo registrado para esta espécie",
-        "brazilian_type_synonym": "Tipo Sinônimo Brasileiro",
         "species": "Espécie",
         "authors": "Autores",
         "year_of_publication": "Ano da publicação",
@@ -943,7 +941,7 @@
     },
     "glossary_page": {
       "title": "Glossário",
-      "paragraph1": "Este glossário fornece definições e informações sobre a taxonomia, morfologia e distribuição de cogumelos comestíveis brasileiros, com foco nos dados integrados ao BEM. Se houver um termo que você acredita que deva ser incluído, entre em contato conosco.",
+      "paragraph1": "Este glossário fornece definições e informações sobre a taxonomia, morfologia e distribuição de cogumelos comestíveis do Brasil, com foco nos dados integrados ao BEM. Se houver um termo que você acredita que deva ser incluído, entre em contato conosco.",
       "paragraph2": "Os termos estão ordenados alfabeticamente entre todas as categorias. Categorias: [Morfologia] baseada em Vellinga (Flora Agaricina Neerlandica, Cap. 2 e 8); [Ecologia] baseada em Põlme et al. 2021 (FungalTraits); [Bioluminescência] baseada em Kaskova et al. 2017, Purtov et al. 2015 e literatura subsequente; [Coleta] baseada em Lodge et al. 2004 e nos padrões de nomenclatura da IAPT.",
       "paragraph3": "Clique em uma letra abaixo para navegar pelos termos de taxonomia e morfologia do Glossário BEM.",
       "morphology": "Morfologia",
@@ -1392,7 +1390,7 @@
       "title": "Orientação e Guia",
       "section_guidance_title": "Orientações por Seção",
       "intro": {
-        "text1": "O BEM coleta dados sobre cogumelos comestíveis brasileiros. Cada registro no sistema é um ponto de dado primário para consolidar informações taxonômicas, ecológicas, moleculares e de ocorrência. A qualidade e integridade de cada registro determinam diretamente o valor científico do banco de dados. Este guia explica como preencher todos os campos no registro de espécies. Ele é voltado para micologistas, naturalistas, biólogos moleculares e cientistas cidadãos que contribuem com observações. Todas as contribuições são revisadas por um curador antes da publicação. Leia este guia antes da sua primeira submissão.",
+        "text1": "O BEM coleta dados sobre cogumelos comestíveis do Brasil. Cada registro no sistema é um ponto de dado primário para consolidar informações taxonômicas, ecológicas, moleculares e de ocorrência. A qualidade e integridade de cada registro determinam diretamente o valor científico do banco de dados. Este guia explica como preencher todos os campos no registro de espécies. Ele é voltado para micologistas, naturalistas, biólogos moleculares e cientistas cidadãos que contribuem com observações. Todas as contribuições são revisadas por um curador antes da publicação. Leia este guia antes da sua primeira submissão.",
         "mandatory_note": "Campos marcados com ★ são obrigatórios — um registro sem eles não pode ser publicado."
       },
       "principles": {

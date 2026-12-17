@@ -165,7 +165,7 @@ export default defineConfig(({ mode }) => {
         manifest: {
           name: "BEM - Brazilian Edible Mushrooms",
           short_name: "BEM",
-          description: "Banco de dados científico sobre cogumelos comestíveis brasileiros.",
+          description: "Banco de dados científico sobre cogumelos comestíveis do Brasil.",
           start_url: "/",
           scope: "/",
           theme_color: "#131313",

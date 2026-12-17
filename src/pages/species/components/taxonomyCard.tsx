@@ -3,10 +3,10 @@ import { useTranslation } from "react-i18next";
 import type { ISpecie } from "@/api/species/types/ISpecie";
 import { BookOpenText } from "lucide-react";
 import { getCountryName } from "@/lib/country-names";
+import { getTaxonomicNames } from "../taxonomicNames";
 import { TaxonomicSynonyms } from "./taxonomicSynonyms";
 
 interface TaxonomyCardProps {
-  show: boolean;
   sectionCardClass: string;
   sectionCardContentClass: string;
   sectionTitleWrapClass: string;
@@ -20,7 +20,6 @@ interface TaxonomyCardProps {
 type TaxonomyRow = { label: string; value: string; level: number; italicValue: boolean };
 
 export function TaxonomyCard({
-  show,
   sectionCardClass,
   sectionCardContentClass,
   sectionTitleWrapClass,
@@ -32,7 +31,7 @@ export function TaxonomyCard({
 }: TaxonomyCardProps) {
   const { t, i18n } = useTranslation();
 
-  if (!show || !species) return null;
+  if (!species) return null;
 
   const taxonomy = species.taxonomy;
 
@@ -104,7 +103,11 @@ export function TaxonomyCard({
       italicValue: false,
     },
   ];
-  const typeCountry = getCountryName(species.type_country, i18n.language);
+  const typeCountry = getCountryName(species.type_country?.trim(), i18n.language);
+  const rows = taxonomyRows.filter((row) => String(row.value).trim());
+  const names = getTaxonomicNames(taxonomy, species.scientific_name, i18n.language);
+
+  if (!rows.length && !typeCountry && !names.length) return null;
 
   return (
     <Card className={sectionCardClass}>
@@ -116,33 +119,31 @@ export function TaxonomyCard({
           <p className={sectionTitleClass}>{t("common.taxonomy")}</p>
         </div>
         <div className="space-y-2">
-          {taxonomyRows
-            .filter((row) => Boolean(String(row.value || "").trim()))
-            .map((row) => {
-              const isLong = row.value.length > 50;
-              return (
+          {rows.map((row) => {
+            const isLong = row.value.length > 50;
+            return (
+              <div
+                key={row.label}
+                className={`flex border-b border-slate-200 pb-2 last:border-b-0 ${isLong ? "flex-col gap-0.5" : "flex-wrap items-start justify-between gap-1"}`}
+              >
                 <div
-                  key={row.label}
-                  className={`flex border-b border-slate-200 pb-2 last:border-b-0 ${isLong ? "flex-col gap-0.5" : "flex-wrap items-start justify-between gap-1"}`}
+                  className="flex items-center gap-2 shrink-0"
+                  style={{ marginLeft: `${row.level * 12}px` }}
                 >
-                  <div
-                    className="flex items-center gap-2 shrink-0"
-                    style={{ marginLeft: `${row.level * 12}px` }}
-                  >
-                    {row.level > 0 ? <span className="text-slate-400">↳</span> : null}
-                    <p className={rowLabelClass}>{row.label}</p>
-                  </div>
-                  <p
-                    className={`${rowValueClass} ${row.italicValue ? "italic" : ""} ${isLong ? "" : "max-w-[65%] text-right"}`}
-                  >
-                    {row.value}
-                  </p>
+                  {row.level > 0 ? <span className="text-slate-400">↳</span> : null}
+                  <p className={rowLabelClass}>{row.label}</p>
                 </div>
-              );
-            })}
+                <p
+                  className={`${rowValueClass} ${row.italicValue ? "italic" : ""} ${isLong ? "" : "max-w-[65%] text-right"}`}
+                >
+                  {row.value}
+                </p>
+              </div>
+            );
+          })}
           <TaxonomicSynonyms
-            taxonomy={taxonomy}
-            currentScientificName={species.scientific_name}
+            key={species.id}
+            names={names}
             rowLabelClass={rowLabelClass}
             rowValueClass={rowValueClass}
           />

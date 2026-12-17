@@ -14,7 +14,6 @@ export interface TaxonomyNomenclature {
 
 export interface Taxonomy {
   authors: string | null;
-  /** @deprecated Replaced by nomenclature.basionym. */
   basionym: string | null;
   class_name?: string | null;
   family?: string | null;
@@ -26,10 +25,9 @@ export interface Taxonomy {
   phylum?: string | null;
   section?: string | null;
   specific_epithet?: string | null;
-  /** @deprecated Replaced by nomenclature.synonyms. */
   synonyms: string | null;
   years_of_effective_publication: string | null;
-  nomenclature?: TaxonomyNomenclature;
+  nomenclature?: TaxonomyNomenclature | null;
 }
 
 export interface SpeciesLocalizedOption {
@@ -89,7 +87,7 @@ export interface ISpecie {
   photos: SpeciePhoto[];
   scientific_name: string;
   common_name?: string | null;
-  taxonomy?: Taxonomy;
+  taxonomy?: Taxonomy | null;
   species_characteristics?: SpeciesCharacteristics;
   mycobank_index_fungorum_id?: string | null;
   ncbi_taxonomy_id: number | null;
