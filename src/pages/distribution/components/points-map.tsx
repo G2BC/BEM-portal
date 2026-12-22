@@ -320,7 +320,8 @@ export function PointsMap({
     caption = t("distribution_page.points.caption", { states: list });
   }
 
-  const table = points.table(activeSources);
+  const { table: buildTable } = points;
+  const table = useCallback(() => buildTable(activeSources), [buildTable, activeSources]);
   const empty = !points.isLoading && !points.isError && points.total === 0;
   const policyNote =
     points.policy === "all" ? null : t(`distribution_page.points.policy.${points.policy}`);

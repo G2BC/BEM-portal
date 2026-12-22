@@ -282,33 +282,40 @@ export function useDistributionPage() {
     return { choropleth, categories, mosaic, decades: decadeTable };
   }, [filters, t, states, counts, stateName, species, decades]);
 
+  // Built only when the points table is shown or downloaded (DashboardPanel calls it), and
+  // with each label translated once: tens of thousands of t() calls took ~350 ms per filter.
   const pointsTable = useCallback(
-    (activeSources: Set<string>): TableSpec => ({
-      slug: "pontos-ocorrencia",
-      title: t("distribution_page.points.table_title"),
-      columns: [
-        { key: "id", label: t("distribution_page.table.id"), numeric: true },
-        { key: "species", label: t("distribution_page.table.species_name"), italic: true },
-        { key: "lat", label: t("distribution_page.table.lat"), numeric: true },
-        { key: "lon", label: t("distribution_page.table.lon"), numeric: true },
-        { key: "source", label: t("distribution_page.table.source") },
-        { key: "quality", label: t("distribution_page.table.quality") },
-        { key: "obscured", label: t("distribution_page.table.obscured") },
-      ],
-      rows: visiblePoints
-        .filter((point) => activeSources.has(point.source))
-        .map((point) => ({
-          id: point.id,
-          species: species[point.species].name,
-          lat: point.lat,
-          lon: point.lon,
-          source: t(`species_page.observations.source_${point.source}`),
-          quality: point.quality,
-          obscured: point.obscured
-            ? t("distribution_page.table.yes")
-            : t("distribution_page.table.no"),
-        })),
-    }),
+    (activeSources: Set<string>): TableSpec => {
+      const sourceLabels: Record<string, string> = {};
+      const sourceLabel = (source: string) =>
+        (sourceLabels[source] ??= t(`species_page.observations.source_${source}`));
+      const yes = t("distribution_page.table.yes");
+      const no = t("distribution_page.table.no");
+      return {
+        slug: "pontos-ocorrencia",
+        title: t("distribution_page.points.table_title"),
+        columns: [
+          { key: "id", label: t("distribution_page.table.id"), numeric: true },
+          { key: "species", label: t("distribution_page.table.species_name"), italic: true },
+          { key: "lat", label: t("distribution_page.table.lat"), numeric: true },
+          { key: "lon", label: t("distribution_page.table.lon"), numeric: true },
+          { key: "source", label: t("distribution_page.table.source") },
+          { key: "quality", label: t("distribution_page.table.quality") },
+          { key: "obscured", label: t("distribution_page.table.obscured") },
+        ],
+        rows: visiblePoints
+          .filter((point) => activeSources.has(point.source))
+          .map((point) => ({
+            id: point.id,
+            species: species[point.species].name,
+            lat: point.lat,
+            lon: point.lon,
+            source: sourceLabel(point.source),
+            quality: point.quality,
+            obscured: point.obscured ? yes : no,
+          })),
+      };
+    },
     [t, visiblePoints, species]
   );
 

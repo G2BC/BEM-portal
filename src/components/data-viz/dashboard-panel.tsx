@@ -1,5 +1,5 @@
 import { cn } from "@/lib/utils";
-import { useId, useState, type ReactNode } from "react";
+import { useId, useMemo, useState, type ReactNode } from "react";
 import { useTranslation } from "react-i18next";
 import type { DownloadFormat, TableSpec } from "./types";
 import { DataTable } from "./data-table";
@@ -16,8 +16,11 @@ interface DashboardPanelProps {
   tone?: "dark" | "light";
   /** Rendered under the description (breadcrumbs, mode switches). */
   extraHead?: ReactNode;
-  /** Accessible alternative to the chart, also offered as a download. */
-  table?: TableSpec;
+  /**
+   * Accessible alternative to the chart, also offered as a download. A function is only
+   * called when the table is shown or downloaded, for tables that are costly to build.
+   */
+  table?: TableSpec | (() => TableSpec);
   /** Whether filters are active, which names the downloaded file "filtrado". */
   filtered?: boolean;
   onDownloadTable?: (_spec: TableSpec, _format: DownloadFormat) => void;
@@ -44,6 +47,11 @@ export function DashboardPanel({
   const titleId = useId();
   const dark = tone === "dark";
   const Heading = headingLevel === 2 ? "h2" : "h3";
+  const resolveTable = () => (typeof table === "function" ? table() : table);
+  const shownTable = useMemo(
+    () => (showTable && table ? (typeof table === "function" ? table() : table) : null),
+    [showTable, table]
+  );
 
   return (
     <section
@@ -103,16 +111,19 @@ export function DashboardPanel({
                       : t("home.dashboard.download.scope_current_all"),
                   },
                 ]}
-                onDownload={(format) => onDownloadTable(table, format)}
+                onDownload={(format) => {
+                  const spec = resolveTable();
+                  if (spec) onDownloadTable(spec, format);
+                }}
               />
             )}
           </div>
         )}
       </div>
       {extraHead}
-      {showTable && table ? (
+      {shownTable ? (
         <div className="max-h-[420px] overflow-auto">
-          <DataTable spec={table} tone={tone} />
+          <DataTable spec={shownTable} tone={tone} />
         </div>
       ) : (
         children
