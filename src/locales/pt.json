@@ -131,7 +131,8 @@
         "unknown_taxon": "Sem informação",
         "panel": {
           "show_table": "Ver tabela",
-          "show_chart": "Ver gráfico"
+          "show_chart": "Ver gráfico",
+          "table_truncated": "Mostrando as primeiras {{shown}} de {{total}} linhas. Para a lista completa, use “Baixar” (CSV ou JSON)."
         },
         "taxonomy": {
           "title": "Classificação taxonômica",

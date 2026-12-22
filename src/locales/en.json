@@ -131,7 +131,8 @@
         "unknown_taxon": "No information",
         "panel": {
           "show_table": "View table",
-          "show_chart": "View chart"
+          "show_chart": "View chart",
+          "table_truncated": "Showing the first {{shown}} of {{total}} rows. For the full list, use “Download” (CSV or JSON)."
         },
         "taxonomy": {
           "title": "Taxonomic classification",

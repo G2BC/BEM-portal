@@ -21,6 +21,8 @@ interface DashboardPanelProps {
    * called when the table is shown or downloaded, for tables that are costly to build.
    */
   table?: TableSpec | (() => TableSpec);
+  /** Rows shown in the table view at most; the download always has every row. */
+  tableRowLimit?: number;
   /** Whether filters are active, which names the downloaded file "filtrado". */
   filtered?: boolean;
   onDownloadTable?: (_spec: TableSpec, _format: DownloadFormat) => void;
@@ -36,6 +38,7 @@ export function DashboardPanel({
   tone = "dark",
   extraHead,
   table,
+  tableRowLimit,
   filtered = false,
   onDownloadTable,
   children,
@@ -123,7 +126,7 @@ export function DashboardPanel({
       {extraHead}
       {shownTable ? (
         <div className="max-h-[420px] overflow-auto">
-          <DataTable spec={shownTable} tone={tone} />
+          <DataTable spec={shownTable} tone={tone} maxRows={tableRowLimit} />
         </div>
       ) : (
         children

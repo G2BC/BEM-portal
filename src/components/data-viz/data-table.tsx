@@ -6,10 +6,12 @@ import type { TableCell, TableSpec } from "./types";
 interface DataTableProps {
   spec: TableSpec;
   tone: "dark" | "light";
+  /** Rows rendered at most; the rest stay in the download (all rows are exported). */
+  maxRows?: number;
 }
 
 /** Accessible alternative to a chart; the same rows are exported by the download menu. */
-export function DataTable({ spec, tone }: DataTableProps) {
+export function DataTable({ spec, tone, maxRows }: DataTableProps) {
   const { t, i18n } = useTranslation();
   const numberFormatter = useMemo(
     () => new Intl.NumberFormat(i18n.language, { maximumFractionDigits: 1 }),
@@ -36,49 +38,68 @@ export function DataTable({ spec, tone }: DataTableProps) {
     );
   }
 
+  const truncated = maxRows != null && spec.rows.length > maxRows;
+  const rows = truncated ? spec.rows.slice(0, maxRows) : spec.rows;
+
   return (
-    <table className="w-full border-collapse text-sm">
-      <caption className="sr-only">{spec.title}</caption>
-      <thead>
-        <tr>
-          {spec.columns.map((column) => (
-            <th
-              key={column.key}
-              scope="col"
-              className={cn(
-                "border-b px-2 py-1.5 font-semibold",
-                border,
-                column.numeric ? "text-right" : "text-left"
-              )}
-            >
-              {column.label}
-            </th>
-          ))}
-        </tr>
-      </thead>
-      <tbody>
-        {spec.rows.map((row, index) => (
-          <tr key={index}>
-            {spec.columns.map((column) => {
-              const italic =
-                typeof column.italic === "function" ? column.italic(row) : column.italic;
-              const content = format(row[column.key]);
-              return (
-                <td
-                  key={column.key}
-                  className={cn(
-                    "border-b px-2 py-1.5",
-                    border,
-                    column.numeric && "text-right tabular-nums"
-                  )}
-                >
-                  {italic && content !== "—" ? <i>{content}</i> : content}
-                </td>
-              );
-            })}
+    <>
+      {truncated && (
+        <p
+          role="note"
+          className={cn(
+            "mb-2 px-2 text-[13px]",
+            tone === "dark" ? "text-[#a1a1a1]" : "text-[#737373]"
+          )}
+        >
+          {t("home.dashboard.panel.table_truncated", {
+            shown: numberFormatter.format(rows.length),
+            total: numberFormatter.format(spec.rows.length),
+          })}
+        </p>
+      )}
+      <table className="w-full border-collapse text-sm">
+        <caption className="sr-only">{spec.title}</caption>
+        <thead>
+          <tr>
+            {spec.columns.map((column) => (
+              <th
+                key={column.key}
+                scope="col"
+                className={cn(
+                  "border-b px-2 py-1.5 font-semibold",
+                  border,
+                  column.numeric ? "text-right" : "text-left"
+                )}
+              >
+                {column.label}
+              </th>
+            ))}
           </tr>
-        ))}
-      </tbody>
-    </table>
+        </thead>
+        <tbody>
+          {rows.map((row, index) => (
+            <tr key={index}>
+              {spec.columns.map((column) => {
+                const italic =
+                  typeof column.italic === "function" ? column.italic(row) : column.italic;
+                const content = format(row[column.key]);
+                return (
+                  <td
+                    key={column.key}
+                    className={cn(
+                      "border-b px-2 py-1.5",
+                      border,
+                      column.numeric && "text-right tabular-nums"
+                    )}
+                  >
+                    {italic && content !== "—" ? <i>{content}</i> : content}
+                  </td>
+                );
+              })}
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </>
   );
 }

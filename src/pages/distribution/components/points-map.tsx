@@ -34,6 +34,9 @@ const VECTOR_STYLE: L.PathOptions = {
 };
 const OVER_TILES_STYLE: L.PathOptions = { fillOpacity: 0, color: "#737373", weight: 1 };
 
+/** Rows of the points table view; 33,000 rows took 3.4 s and 300,000 DOM nodes. */
+const POINTS_TABLE_ROWS = 500;
+
 const reducedMotion = () =>
   typeof window !== "undefined" && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
@@ -333,6 +336,7 @@ export function PointsMap({
       title={t("distribution_page.points.title")}
       description={t("distribution_page.points.description")}
       table={table}
+      tableRowLimit={POINTS_TABLE_ROWS}
       filtered={filtered}
       onDownloadTable={(spec, format) =>
         downloadTable(spec, format, [t("distribution_page.points.note_obscured")])
