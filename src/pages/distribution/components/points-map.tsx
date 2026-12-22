@@ -6,7 +6,7 @@ import { cn } from "@/lib/utils";
 import L from "leaflet";
 import "leaflet.markercluster";
 import { Maximize2, Minimize2 } from "lucide-react";
-import { useCallback, useEffect, useMemo, useRef, useState } from "react";
+import { useCallback, useDeferredValue, useEffect, useMemo, useRef, useState } from "react";
 import { createPortal } from "react-dom";
 import { useTranslation } from "react-i18next";
 import {
@@ -148,9 +148,15 @@ export function PointsMap({
 
   // --- markers for the visible points ---------------------------------------------------
 
+  // Deferred: a filter click first re-renders and paints the charts; the points layer, its
+  // counts and legend follow in a lower-priority render (rebuilding the clusters of tens of
+  // thousands of markers used to hold the charts' repaint for up to 0.8 s).
+  const visiblePoints = useDeferredValue(points.visible);
+  const visibleClusters = useDeferredValue(points.clusters);
+
   const shownPoints = useMemo(
-    () => points.visible.filter((point) => activeSources.has(point.source)),
-    [points.visible, activeSources]
+    () => visiblePoints.filter((point) => activeSources.has(point.source)),
+    [visiblePoints, activeSources]
   );
 
   useEffect(() => {
@@ -199,7 +205,7 @@ export function PointsMap({
     const areas = areasRef.current;
     if (!areas) return;
     areas.clearLayers();
-    for (const area of points.clusters) {
+    for (const area of visibleClusters) {
       const name = labels.current.species[area.species]?.name ?? "";
       L.marker([area.lat, area.lon], {
         icon: areaIcon(
@@ -214,7 +220,7 @@ export function PointsMap({
         interactive: false,
       }).addTo(areas);
     }
-  }, [points.clusters, formatNumber, t]);
+  }, [visibleClusters, formatNumber, t]);
 
   // --- framing: the selected states, or Brazil ---------------------------------------------
 
@@ -302,11 +308,11 @@ export function PointsMap({
 
   const sourceCounts = useMemo(() => {
     const counts: Record<string, number> = {};
-    for (const point of points.visible) counts[point.source] = (counts[point.source] ?? 0) + 1;
+    for (const point of visiblePoints) counts[point.source] = (counts[point.source] ?? 0) + 1;
     return counts;
-  }, [points.visible]);
-  const obscuredCount = points.visible.filter((point) => point.obscured).length;
-  const clusterRecords = points.clusters.reduce((sum, area) => sum + area.count, 0);
+  }, [visiblePoints]);
+  const obscuredCount = visiblePoints.filter((point) => point.obscured).length;
+  const clusterRecords = visibleClusters.reduce((sum, area) => sum + area.count, 0);
 
   const ufs = [...filters.uf];
   let caption: string | null = null;
@@ -455,7 +461,7 @@ export function PointsMap({
         {!empty &&
           !points.isLoading &&
           points.total > 0 &&
-          shownPoints.length + points.clusters.length === 0 && (
+          shownPoints.length + visibleClusters.length === 0 && (
             <div
               className="pointer-events-none absolute inset-x-4 bottom-4 z-[700] rounded-md bg-white/95 px-3 py-2 text-sm text-[#131313] shadow"
               role="status"
