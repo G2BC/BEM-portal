@@ -103,6 +103,15 @@ export function PointsMap({
 
     const cluster = L.markerClusterGroup({
       chunkedLoading: true,
+      chunkProgress: (processed, total) => {
+        if (processed < total) return;
+        const state = layerState.current;
+        state.adding = false;
+        if (state.pending) {
+          state.pending = false;
+          window.setTimeout(() => reconcileRef.current(), 0);
+        }
+      },
       showCoverageOnHover: false,
       spiderfyOnMaxZoom: true,
       disableClusteringAtZoom: 12,
@@ -159,46 +168,108 @@ export function PointsMap({
     [visiblePoints, activeSources]
   );
 
-  useEffect(() => {
-    const cluster = clusterRef.current;
-    if (!cluster) return;
-    const markers = markersRef.current;
-    const layers: L.Marker[] = [];
-    for (const point of shownPoints) {
-      let marker = markers.get(point.id);
-      if (!marker) {
-        const name = labels.current.species[point.species]?.name ?? "";
-        const sourceName = labels.current.t(`species_page.observations.source_${point.source}`);
-        marker = L.marker([point.lat, point.lon], {
-          icon: pointIcon(point.source, point.quality, point.obscured),
-          keyboard: true,
-          title: point.obscured
-            ? labels.current.t("distribution_page.points.marker_title_obscured", {
-                species: name,
-                source: sourceName,
-              })
-            : labels.current.t("distribution_page.points.marker_title", {
-                species: name,
-                source: sourceName,
-              }),
-          source: point.source,
-        } as L.MarkerOptions) as PointMarker;
-        const target = point;
-        marker.bindPopup(
-          () => {
-            const element = document.createElement("div");
-            setOpenPopup({ point: target, element });
-            return element;
-          },
-          { minWidth: 200, maxWidth: 200, autoPanPadding: [12, 12] }
-        );
-        markers.set(point.id, marker);
-      }
-      layers.push(marker);
+  // Points grouped by species, built once per data load: a filter adds or removes whole
+  // species, so only the markers of the species that changed are touched.
+  const pointsBySpecies = useMemo(() => {
+    const index = new Map<number, MapPoint[]>();
+    for (const point of points.all) {
+      let list = index.get(point.species);
+      if (!list) index.set(point.species, (list = []));
+      list.push(point);
     }
-    cluster.clearLayers();
-    cluster.addLayers(layers);
-  }, [shownPoints]);
+    return index;
+  }, [points.all]);
+  const selectedSpecies = useDeferredValue(points.selectedSpecies);
+
+  const markerFor = useCallback((point: MapPoint) => {
+    const markers = markersRef.current;
+    let marker = markers.get(point.id);
+    if (!marker) {
+      const name = labels.current.species[point.species]?.name ?? "";
+      const sourceName = labels.current.t(`species_page.observations.source_${point.source}`);
+      marker = L.marker([point.lat, point.lon], {
+        icon: pointIcon(point.source, point.quality, point.obscured),
+        keyboard: true,
+        title: point.obscured
+          ? labels.current.t("distribution_page.points.marker_title_obscured", {
+              species: name,
+              source: sourceName,
+            })
+          : labels.current.t("distribution_page.points.marker_title", {
+              species: name,
+              source: sourceName,
+            }),
+        source: point.source,
+      } as L.MarkerOptions) as PointMarker;
+      const target = point;
+      marker.bindPopup(
+        () => {
+          const element = document.createElement("div");
+          setOpenPopup({ point: target, element });
+          return element;
+        },
+        { minWidth: 200, maxWidth: 200, autoPanPadding: [12, 12] }
+      );
+      markers.set(point.id, marker);
+    }
+    return marker;
+  }, []);
+
+  // What the layer shows now, what it should show, and whether a chunked add is running
+  // (markercluster cannot cancel one: an update during it waits until it ends).
+  const layerState = useRef({
+    shown: new Set<number>(),
+    sources: null as Set<ObservationSource> | null,
+    index: null as Map<number, MapPoint[]> | null,
+    adding: false,
+    pending: false,
+  });
+  const reconcileRef = useRef<() => void>(() => {});
+  reconcileRef.current = () => {
+    const cluster = clusterRef.current;
+    const state = layerState.current;
+    if (!cluster) return;
+    if (state.adding) {
+      state.pending = true;
+      return;
+    }
+    const markersOf = (speciesList: Iterable<number>) => {
+      const out: L.Marker[] = [];
+      for (const speciesAt of speciesList) {
+        for (const point of pointsBySpecies.get(speciesAt) ?? []) {
+          if (activeSources.has(point.source)) out.push(markerFor(point));
+        }
+      }
+      return out;
+    };
+    const next = new Set<number>();
+    for (const speciesAt of pointsBySpecies.keys()) {
+      if (selectedSpecies[speciesAt]) next.add(speciesAt);
+    }
+    const add = (layers: L.Marker[]) => {
+      if (!layers.length) return;
+      state.adding = true;
+      cluster.addLayers(layers); // chunkProgress clears `adding` when the last chunk is in
+    };
+    const sameBase = state.sources === activeSources && state.index === pointsBySpecies;
+    const removed = sameBase ? markersOf([...state.shown].filter((s) => !next.has(s))) : [];
+    const kept = sameBase ? [...state.shown].filter((s) => next.has(s)) : [];
+    if (!sameBase || removed.length > markersOf(kept).length) {
+      // Most markers go: rebuilding from the ones that stay is cheaper than removing.
+      cluster.clearLayers();
+      add(markersOf(next));
+    } else {
+      if (removed.length) cluster.removeLayers(removed);
+      add(markersOf([...next].filter((s) => !state.shown.has(s))));
+    }
+    state.shown = next;
+    state.sources = activeSources;
+    state.index = pointsBySpecies;
+  };
+
+  useEffect(() => {
+    reconcileRef.current();
+  }, [pointsBySpecies, selectedSpecies, activeSources, markerFor]);
 
   // Threatened species under clusters_only: approximate areas with a count, no popup.
   useEffect(() => {

@@ -399,6 +399,9 @@ export function useDistributionPage() {
       refetch: points.refetch,
       policy: points.data?.policy ?? "all",
       total: mapPoints.points.length + mapPoints.clusters.length,
+      /** Every point, and whether each species passes the filters (index = species). */
+      all: mapPoints.points,
+      selectedSpecies,
       visible: visiblePoints,
       clusters: visibleClusters,
       table: pointsTable,
