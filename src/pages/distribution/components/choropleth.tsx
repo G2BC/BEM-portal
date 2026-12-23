@@ -4,18 +4,18 @@ import { useChartTooltip } from "@/components/data-viz/use-chart-tooltip";
 import { useElementWidth } from "@/components/data-viz/use-element-width";
 import { cn } from "@/lib/utils";
 import { geoConicEqualArea, geoPath } from "d3-geo";
-import { useMemo } from "react";
+import { useMemo, useRef } from "react";
 import { useTranslation } from "react-i18next";
 import { NO_STATE, ZERO_FILL } from "../constants";
 import { STATE_FEATURES } from "../geometry";
+import { LABEL_GUTTER, layoutStateLabels, measureCode, type StateLabel } from "../label-layout";
 import type { DistributionPageState } from "../useDistributionPage";
 import { choroplethScale, hasOtherFilters } from "../utils";
 import { markProps } from "./mark-props";
 import { StateTip } from "./state-tip";
 
-/** States smaller than this on screen get a 32 px hit circle; larger ones get their code. */
+/** States smaller than this on screen also get a 32 px hit circle. */
 const SMALL_STATE_AREA = 700;
-const LABEL_AREA = 900;
 
 type ChoroplethProps = Pick<
   DistributionPageState,
@@ -52,19 +52,21 @@ export function Choropleth({
   const width = Math.max(260, Math.round(measured));
   const height = Math.round(width * 0.98);
 
-  const shapes = useMemo(() => {
+  const svgRef = useRef<SVGSVGElement>(null);
+  const { shapes, labels } = useMemo(() => {
+    // The right-hand gutter holds the codes of the small coastal states (label-layout.ts).
     const projection = geoConicEqualArea()
       .parallels([-2, -22])
       .rotate([54, 0])
       .fitExtent(
         [
           [4, 4],
-          [width - 4, height - 4],
+          [width - LABEL_GUTTER, height - 4],
         ],
         STATE_FEATURES.collection
       );
     const path = geoPath(projection);
-    return states
+    const shapes = states
       .filter((uf) => STATE_FEATURES.byState[uf])
       .map((uf) => {
         const feature = STATE_FEATURES.byState[uf];
@@ -72,13 +74,22 @@ export function Choropleth({
         const area = path.area(feature);
         return {
           uf,
+          feature,
           d: path(feature) ?? "",
           cx,
           cy,
+          area,
           small: area < SMALL_STATE_AREA,
-          label: area > LABEL_AREA,
         };
       });
+    const fontFamily =
+      typeof window !== "undefined" && svgRef.current
+        ? window.getComputedStyle(svgRef.current).fontFamily
+        : undefined;
+    const labels = layoutStateLabels(shapes, projection, width, height, (code, size) =>
+      measureCode(code, size, fontFamily)
+    );
+    return { shapes, labels };
   }, [states, width, height]);
 
   const share = filters.bem.size > 0;
@@ -111,6 +122,7 @@ export function Choropleth({
     >
       <div ref={ref}>
         <svg
+          ref={svgRef}
           viewBox={`0 0 ${width} ${height}`}
           className="block h-auto w-full overflow-visible"
           role="group"
@@ -175,17 +187,14 @@ export function Choropleth({
                 {shape.small && (
                   <circle cx={shape.cx} cy={shape.cy} r={16} fill="transparent" stroke="none" />
                 )}
-                {shape.label && (
-                  <text
-                    x={shape.cx}
-                    y={shape.cy + 4}
-                    textAnchor="middle"
-                    className="pointer-events-none text-[11px] font-bold"
-                    fill={step < 0 ? "#a3a3a3" : scale.inks[step]}
-                  >
-                    {shape.uf}
-                  </text>
-                )}
+                <StateCode
+                  uf={shape.uf}
+                  label={labels[shape.uf]}
+                  ink={(uf) => {
+                    const hostStep = scale.classOf(scale.value(counts.byState[uf]));
+                    return hostStep < 0 ? "#a3a3a3" : scale.inks[hostStep];
+                  }}
+                />
               </g>
             );
           })}
@@ -230,5 +239,68 @@ export function Choropleth({
       </p>
       <ChartTooltip tip={tooltip.tip} />
     </DashboardPanel>
+  );
+}
+
+/**
+ * The code of a state, drawn inside the state's own button group so that a click, the
+ * keyboard and the accessible name stay those of the state. Codes outside the shape get a
+ * leader line and a transparent hit area of at least 24 px.
+ */
+function StateCode({
+  uf,
+  label,
+  ink,
+}: {
+  uf: string;
+  label: StateLabel | undefined;
+  ink: (_uf: string) => string;
+}) {
+  if (!label) return null;
+  const text = (fill: string, anchor: "middle" | "start") => (
+    <text
+      x={label.x}
+      y={label.y}
+      textAnchor={anchor}
+      className="pointer-events-none font-bold"
+      style={{ fontSize: label.size }}
+      fill={fill}
+    >
+      {uf}
+    </text>
+  );
+  if (label.kind === "inside") return text(ink(uf), "middle");
+  const [anchor] = label.leader;
+  const ruleInk = label.kind === "leader" ? ink(label.host) : "#737373";
+  const width = uf.length * label.size * 0.8;
+  const left = label.kind === "column" ? label.x : label.x - width / 2;
+  return (
+    <>
+      <polyline
+        points={label.leader.map((point) => point.join(",")).join(" ")}
+        fill="none"
+        stroke={ruleInk}
+        strokeWidth={0.8}
+        className="pointer-events-none"
+      />
+      <circle
+        cx={anchor[0]}
+        cy={anchor[1]}
+        r={1.6}
+        fill="#131313"
+        className="pointer-events-none"
+      />
+      {text(
+        label.kind === "leader" ? ink(label.host) : "#131313",
+        label.kind === "column" ? "start" : "middle"
+      )}
+      <rect
+        x={left - Math.max(4, (24 - width) / 2)}
+        y={label.y - label.size * 0.72 - Math.max(4, (24 - label.size * 0.72) / 2)}
+        width={Math.max(24, width + 8)}
+        height={24}
+        fill="transparent"
+      />
+    </>
   );
 }
