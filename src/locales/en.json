@@ -24,8 +24,9 @@
     },
     "header": {
       "home": "Home",
-      "distribution": "Distribution",
+      "distribution": "Distribution Map",
       "explore": "Explore",
+      "search": "Search",
       "about": "About",
       "publications": "Publications",
       "collaborators": "Collaborators",
@@ -58,14 +59,345 @@
         "description": "Explore species, records, and scientific information about Brazilian edible mushrooms",
         "cta": "Explore species",
         "secondary_cta": "View distribution map"
+      },
+      "dashboard": {
+        "loading": "Loading the dashboard data…",
+        "error": "The dashboard data could not be loaded.",
+        "retry": "Try again",
+        "empty": "There are no published species to show yet.",
+        "note": "The BEM categories summarise the scientific classification of Drewinski et al. (2024). They are not a means to identify mushrooms in the wild or to decide whether a mushroom can be eaten.",
+        "kpis": {
+          "label": "Figures for the selected species",
+          "species": "Species",
+          "species_tip": "Species published in BEM, except the poisonous ones (P1 and P2), within the active filters.",
+          "genera": "Genera",
+          "genera_tip": "Distinct genera among the selected species.",
+          "families": "Families",
+          "families_tip": "Distinct families among the selected species.",
+          "brazilian_type": "Brazilian Type Species",
+          "brazilian_type_tip": "Species whose type material of the accepted name (T) or of a synonym (TS) was collected in Brazil.",
+          "observations": "Observations",
+          "observations_tip": "Records in Brazil for all species in the dashboard. This figure does not change with the filters."
+        },
+        "filters": {
+          "label": "Active filters",
+          "hint": "No active filters. Click any element of the charts to filter.",
+          "remove": "Remove filter:",
+          "clear": "Clear filters",
+          "selected_one": "{{count}} species selected",
+          "selected_other": "{{count}} species selected",
+          "explore": "View in Search",
+          "not_carried": "Not carried over to Search, which does not filter by {{list}}.",
+          "chip": {
+            "years": "Name published between {{from}} and {{to}}",
+            "author": "Author: {{value}}",
+            "country": "Type country: {{value}}",
+            "bem": "Category: {{value}}",
+            "habitat": "Habitat: {{value}}",
+            "state": "State: {{value}}"
+          },
+          "names": {
+            "taxon": "group above genus",
+            "years": "period",
+            "author": "author",
+            "country": "type country",
+            "habitat": "habitat"
+          }
+        },
+        "ranks": {
+          "root": "All fungi",
+          "root_short": "All",
+          "phylum": "Phylum",
+          "class": "Class",
+          "order": "Order",
+          "family": "Family",
+          "genus": "Genus",
+          "species": "Species"
+        },
+        "rank_count": {
+          "phylum_one": "{{count}} phylum",
+          "phylum_other": "{{count}} phyla",
+          "class_one": "{{count}} class",
+          "class_other": "{{count}} classes",
+          "order_one": "{{count}} order",
+          "order_other": "{{count}} orders",
+          "family_one": "{{count}} family",
+          "family_other": "{{count}} families",
+          "genus_one": "{{count}} genus",
+          "genus_other": "{{count}} genera",
+          "species_one": "{{count}} species",
+          "species_other": "{{count}} species"
+        },
+        "unknown_taxon": "No information",
+        "panel": {
+          "show_table": "View table",
+          "show_chart": "View chart",
+          "table_truncated": "Showing the first {{shown}} of {{total}} rows. For the full list, use “Download” (CSV or JSON)."
+        },
+        "taxonomy": {
+          "title": "Taxonomic classification",
+          "description": "Each dot is a group of the classification, sized by its number of species; species are shown in the colour of their BEM category. Click a group to open it and filter; click it again to go back. With the keyboard: arrows to move, right arrow to open a subgroup, Enter to filter. The classification organises names and does not represent evolutionary relationships.",
+          "tree_label": "Taxonomic classification tree",
+          "crumbs_label": "Classification level",
+          "empty": "No species of this group match the other active filters.",
+          "share": "{{percent}} of {{group}}",
+          "more_one": "and {{count}} more",
+          "more_other": "and {{count}} more",
+          "category": "Category {{bem}}",
+          "brazilian_type": "Type material of the accepted name collected in Brazil (T)",
+          "brazilian_type_synonym": "Synonym with type material collected in Brazil (TS)",
+          "open_species": "Enter opens the species page",
+          "table_caption": "Subgroups of {{group}}"
+        },
+        "empty_selection": "No species match this combination of filters.",
+        "columns": {
+          "species": "Species",
+          "authors": "Authors",
+          "bem": "BEM category",
+          "species_count": "Species",
+          "percent": "%"
+        },
+        "download": {
+          "table": "Download",
+          "general": "Download data",
+          "csv": "CSV (spreadsheet)",
+          "json": "JSON",
+          "scope_all": "All species",
+          "scope_filtered": "Filtered species",
+          "scope_current_all": "Table with all species",
+          "scope_current_filtered": "Table with the active filters",
+          "species_title": "BEM species",
+          "fields": {
+            "scientific_name": "Scientific name",
+            "authors": "Authors",
+            "year": "Year of the accepted name",
+            "name_type": "Original name or new combination",
+            "bem": "BEM category",
+            "phylum": "Phylum",
+            "class_name": "Class",
+            "order": "Order",
+            "family": "Family",
+            "genus": "Genus",
+            "type_country": "Type material country",
+            "brazilian_type": "Brazilian type of the accepted name (T)",
+            "brazilian_type_synonym": "Synonym with Brazilian type (TS)",
+            "states": "States",
+            "habitats": "Habitats"
+          },
+          "meta": {
+            "title": "Contents",
+            "source": "Source",
+            "source_name": "BEM — Brazilian Edible Mushrooms",
+            "exported_at": "Exported at",
+            "data_generated_at": "Data generated at",
+            "filters": "Filters applied",
+            "no_filters": "none (all species)",
+            "total_records": "Records",
+            "citation": "How to cite",
+            "cite_bem": "BEM — Brazilian Edible Mushrooms. Available at {{url}}. Accessed on {{date}}.",
+            "cite_article": "Drewinski et al. (2024). Over 400 food resources from Brazil. IMA Fungus 15:40.",
+            "license": "Licence",
+            "license_pending": "to be defined by the project coordination",
+            "notes": "Note",
+            "note_scope": "Only species published in BEM, except the poisonous ones (P1 and P2). Common names are not included, as they await curation.",
+            "note_not_safety": "The BEM categories summarise the scientific classification of Drewinski et al. (2024). They are not a means to identify mushrooms in the wild or to decide whether a mushroom can be eaten."
+          }
+        },
+        "swarm": {
+          "title": "When each species received its current name",
+          "description": "Each dot is a species, in the year its accepted name was published (not the year it was discovered). Drag over the chart or use the year fields to choose a period; click a dot to open the species.",
+          "color_by": "Colour dots by",
+          "modes": {
+            "bem": "BEM category",
+            "type": "Brazilian type material",
+            "combination": "Original name or new combination"
+          },
+          "period": "Period",
+          "to": "to",
+          "year_from": "From year",
+          "year_to": "To year",
+          "apply": "Apply period",
+          "legend": {
+            "type_t": "Type of the accepted name in Brazil (T)",
+            "type_ts": "Synonym with Brazilian type (TS)",
+            "type_other": "Other species",
+            "original": "Original name",
+            "new_combination": "New combination"
+          },
+          "chart_label_one": "Dot chart: {{count}} species by publication year of the accepted name. The table has the values.",
+          "chart_label_other": "Dot chart: {{count}} species by publication year of the accepted name. The table has the values.",
+          "outside_filters": "Outside the current filters",
+          "column_year": "Year of the accepted name",
+          "column_type": "Brazilian type",
+          "column_name_type": "Name",
+          "without_year_one": "{{count}} species without a recorded publication year is not shown in the chart.",
+          "without_year_other": "{{count}} species without a recorded publication year are not shown in the chart."
+        },
+        "authors": {
+          "title": "Who published the current names",
+          "description": "Authors of the current combination, cited as in the database. Click to filter.",
+          "column_author": "Author of the current combination",
+          "list_label": "Authors of the current combination. Each author is a filter button."
+        },
+        "bem": {
+          "title": "Species by BEM category",
+          "description": "Each square is a species, in order from BEM1 to BEM10. Select a category in the legend to filter.",
+          "column_category": "Category",
+          "legend_label": "BEM categories. Each category is a filter button.",
+          "chart_label_one": "Square chart: {{count}} species by BEM category. The legend and the table have the values.",
+          "chart_label_other": "Square chart: {{count}} species by BEM category. The legend and the table have the values."
+        },
+        "states": {
+          "title": "Species by state",
+          "description": "Number of species recorded in each state. Click a state to filter.",
+          "column_state": "State",
+          "column_uf": "Code",
+          "list_label": "Tile map of the states. Each state is a filter button.",
+          "selected_legend": "Selected state"
+        },
+        "type_country": {
+          "title": "Where the type material comes from",
+          "description": "Country where the type material of the name was collected. Brazil is highlighted. Click a country to filter.",
+          "column_country": "Country",
+          "list_label": "Countries where the type material was collected. Each country is a filter button.",
+          "others_one": "{{count}} other country",
+          "others_other": "{{count}} other countries",
+          "no_data": "The country of the type material has not been loaded into the database yet.",
+          "count_t": "with type material of the accepted name collected in Brazil (T)",
+          "count_ts": "with a synonym whose type material was collected in Brazil (TS)"
+        },
+        "habitats": {
+          "title": "Habitats",
+          "description": "Biomes and habitats associated with the species in the database. Click a habitat to filter.",
+          "column_habitat": "Habitat",
+          "list_label": "Habitats. Each habitat is a filter button."
+        }
       }
     },
     "distribution_page": {
-      "instructions": "Click a BEM category to view the Brazilian states where these mushrooms may occur.",
-      "error": "Distribution statistics could not be loaded.",
-      "no_records": "No geographical records found for this category.",
-      "occurrences_one": "{{count}} occurrence",
-      "occurrences_other": "{{count}} occurrences"
+      "title": "Distribution Map",
+      "description": "In which Brazilian states BEM species have been recorded, and where the observations and collection records are. Click a state, a category or a decade: both maps and the three charts then show only the selected species.",
+      "loading": "Loading the map data…",
+      "error": "The map data could not be loaded.",
+      "retry": "Try again",
+      "empty": "There are no published species to show on the map yet.",
+      "or": "or",
+      "no_state": "No state recorded",
+      "species_count_one": "{{value}} species",
+      "species_count_other": "{{value}} species",
+      "geometry_source": "State boundaries: IBGE, Malhas Territoriais.",
+      "filters": {
+        "label": "Active filters",
+        "hint": "No active filters. Click a state, a category or a decade.",
+        "none": "No active filters.",
+        "remove": "Remove filter:",
+        "of_total": "of {{total}} species",
+        "clear": "Clear filters",
+        "dimension": {
+          "uf": "State",
+          "bem": "Category",
+          "decade": "Decade"
+        }
+      },
+      "tip": {
+        "of_total": "of {{total}} in total",
+        "share": "{{share}} of the state's {{base}} species",
+        "click": "Click to filter.",
+        "active": "Active filter. Click to remove."
+      },
+      "choropleth": {
+        "title": "Species per state",
+        "title_share": "Share of {{bem}} in each state",
+        "description": "Number of species with a recorded occurrence in each state. A species may occur in several states.",
+        "description_share": "Percentage of each state's species that are {{bem}}, given the other active filters.",
+        "aria": "Map of the Brazilian states. Each state is a filter button.",
+        "state_aria_share": "{{state}}: {{share}} of the state's species are {{bem}}.",
+        "legend": "Species per state",
+        "legend_share": "Share of {{bem}} among the state's species",
+        "zero": "No species",
+        "zero_share": "0% or no species",
+        "no_state_chip": "No state recorded: {{value}}",
+        "no_state_title": "BEM species with no recorded state of occurrence. Click to filter."
+      },
+      "points": {
+        "title": "Occurrence points",
+        "description": "Observations from iNaturalist and Mushroom Observer and collection records from speciesLink and BOLD. Groups open as you zoom in.",
+        "sources": "Sources",
+        "basemap": "Base map",
+        "basemap_vector": "State outlines",
+        "basemap_osm": "OpenStreetMap",
+        "caption": "Points of the species that occur in {{states}}, across Brazil",
+        "caption_no_state": "Points of the species with no recorded state, across Brazil",
+        "no_state_short": "no recorded state",
+        "map_aria": "Map of occurrence points",
+        "attribution_ibge": "State boundaries: IBGE",
+        "fullscreen_enter": "View full screen",
+        "fullscreen_exit": "Exit full screen",
+        "thousands": "{{value}}k",
+        "cluster_aria_one": "Group of {{value}} point. Zoom in to see it.",
+        "cluster_aria_other": "Group of {{value}} points. Zoom in to see them.",
+        "area_aria_one": "{{value}} record of {{species}} in an approximate area",
+        "area_aria_other": "{{value}} records of {{species}} in an approximate area",
+        "marker_title": "{{species}}, {{source}}",
+        "marker_title_obscured": "{{species}}, {{source}}, approximate location",
+        "legend_research": "iNaturalist, research grade",
+        "legend_needs_id": "iNaturalist, needs ID",
+        "legend_obscured": "Approximate location ({{value}})",
+        "legend_areas": "Approximate areas of threatened species ({{value}} records)",
+        "loading": "Loading the points…",
+        "error": "The occurrence points could not be loaded.",
+        "empty": "There are no occurrence points yet. They appear after the syncs with the sources.",
+        "empty_filtered": "No points for the selected species and sources.",
+        "details_loading": "Loading details…",
+        "details_error": "Details unavailable.",
+        "table_title": "Occurrence points",
+        "note_obscured": "Approximate location = yes: the source made the coordinate imprecise on purpose; do not use it as an exact locality.",
+        "policy": {
+          "hide_threatened": "Points of threatened species (IUCN categories CR, EN and VU) are not shown.",
+          "round": "Points of threatened species (IUCN categories CR, EN and VU) are shown at an approximate location.",
+          "clusters_only": "Threatened species (IUCN categories CR, EN and VU) appear only as approximate areas, without individual points."
+        }
+      },
+      "charts": {
+        "title": "Charts linked to the maps",
+        "description": "The three charts and the two maps share the same filters. Values of one dimension add up (state A or B); different dimensions combine (state A and category BEM5). The grey bar shows the whole collection."
+      },
+      "categories": {
+        "title": "Species per BEM category",
+        "description": "Click a category to filter. With a category selected, the map shows its share in each state.",
+        "aria": "BEM categories. Each row is a filter button."
+      },
+      "mosaic": {
+        "title": "State mosaic",
+        "description": "One square per state, all the same size, roughly where the state is on the map. The number is the species total and the bar shows the share of each BEM category.",
+        "aria": "States. Each square is a filter button.",
+        "table_title": "Species per state and BEM category"
+      },
+      "decades": {
+        "title": "Species described per decade",
+        "description": "Year of valid publication of the accepted name. Click a decade to filter; with the keyboard, use the arrow keys to move between decades.",
+        "scroll_hint": "Swipe the chart sideways to see every decade.",
+        "aria": "Species described per decade. Each column is a filter button."
+      },
+      "table": {
+        "state": "State",
+        "uf": "UF",
+        "species": "Species",
+        "base": "Species of the state",
+        "share": "Share of {{bem}} (%)",
+        "category": "Category",
+        "full": "Whole collection",
+        "decade": "Decade",
+        "id": "ID",
+        "species_name": "Species",
+        "lat": "Latitude",
+        "lon": "Longitude",
+        "source": "Source",
+        "quality": "Quality",
+        "obscured": "Approximate location",
+        "yes": "yes",
+        "no": "no"
+      }
     },
     "explore_page": {
       "input_placeholder": "Species",
@@ -338,7 +670,7 @@
         "source_inaturalist": "iNaturalist",
         "source_mushroom_observer": "Mushroom Observer",
         "source_specieslink": "speciesLink",
-        "source_bold": "BOLD Sistems",
+        "source_bold": "BOLD Systems",
         "observed_on": "Observed on",
         "quality_research": "Research grade",
         "quality_needs_id": "Needs ID",

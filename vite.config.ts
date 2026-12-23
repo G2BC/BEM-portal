@@ -21,6 +21,7 @@ export default defineConfig(({ mode }) => {
   const localizedPublicSlugs = [
     "",
     "explorar",
+    "busca",
     "sobre",
     "publicacoes",
     "distribuicao",

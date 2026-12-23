@@ -36,7 +36,7 @@ export function Hero() {
           </p>
           <div className="hero-reveal hero-reveal-3 mt-8 flex flex-col gap-4 sm:flex-row">
             <Button
-              onClick={() => navigate(`/${locale}/explorar`)}
+              onClick={() => navigate(`/${locale}/busca`)}
               className="h-11 min-w-[172px] rounded-md bg-primary px-6 text-base font-semibold text-primary-foreground hover:bg-primary/90"
             >
               {t("home.hero.cta")}

@@ -1,136 +1,93 @@
-import React from "react";
-import { SpecieCard } from "@/pages/explore/components/specie-card";
-import { SpecieCardSkeleton } from "@/pages/explore/components/specie-card-skeleton";
-import { useExplorePage } from "./useExplorePage";
-import { useTranslation } from "react-i18next";
 import { Button } from "@/components/ui/button";
-import { FilterModal } from "./components/filter-modal";
-import { FilterTags } from "./components/filter-tags";
-import { Skeleton } from "@/components/ui/skeleton";
-import { SpeciesStatisticsBar } from "./components/species-statistics-bar";
+import { Loader2 } from "lucide-react";
+import { useTranslation } from "react-i18next";
+import { AuthorsPanel } from "./components/authors-panel";
+import { BemWaffle } from "./components/bem-waffle";
+import { FilterBar } from "./components/filter-bar";
+import { HabitatsPanel } from "./components/habitats-panel";
+import { StateTiles } from "./components/state-tiles";
+import { TypeCountryPanel } from "./components/type-country-panel";
+import { YearSwarm } from "./components/year-swarm";
+import { KpiBand } from "./components/kpi-band";
+import { TaxonomyTree } from "./components/taxonomy-tree";
+import { useExplorePage } from "./useExplorePage";
 
 export default function ExplorePage() {
-  const {
-    dados,
-    statistics,
-    search,
-    loading,
-    loadingStatistics,
-    loadingMore,
-    canAutoLoadMore,
-    showManualLoadMore,
-    loadMore,
-    fetchedSearch,
-    handleClearInput,
-    bem,
-    distributions,
-    conservation,
-    filterLabels,
-    changeBem,
-    changeConservation,
-    changeDistributions,
-    applyFilters,
-  } = useExplorePage();
   const { t } = useTranslation();
+  const dashboard = useExplorePage();
 
-  const loadMoreSentinelRef = React.useRef<HTMLDivElement | null>(null);
-  const loadingMoreSkeletons = Array.from({ length: 4 });
-
-  React.useEffect(() => {
-    if (!canAutoLoadMore) return;
-    const target = loadMoreSentinelRef.current;
-    if (!target) return;
-
-    const observer = new IntersectionObserver(
-      (entries) => {
-        const firstEntry = entries[0];
-        if (firstEntry?.isIntersecting) {
-          void loadMore("auto");
-        }
-      },
-      { rootMargin: "300px 0px" }
+  let body: React.ReactNode;
+  if (dashboard.isLoading) {
+    body = (
+      <div role="status" className="flex items-center gap-3 py-16 text-[#737373]">
+        <Loader2 className="h-5 w-5 animate-spin" aria-hidden="true" />
+        {t("home.dashboard.loading")}
+      </div>
     );
-
-    observer.observe(target);
-    return () => observer.disconnect();
-  }, [canAutoLoadMore, loadMore]);
+  } else if (dashboard.isError) {
+    body = (
+      <div role="alert" className="flex flex-col items-start gap-4 py-16 text-[#131313]">
+        <p>{t("home.dashboard.error")}</p>
+        <Button variant="outline" onClick={() => dashboard.refetch()}>
+          {t("home.dashboard.retry")}
+        </Button>
+      </div>
+    );
+  } else if (!dashboard.hasData) {
+    body = <p className="py-16 text-[#737373]">{t("home.dashboard.empty")}</p>;
+  } else {
+    body = (
+      <>
+        <FilterBar
+          filters={dashboard.filters}
+          setFilter={dashboard.setFilter}
+          clearFilters={dashboard.clearFilters}
+          activeFilters={dashboard.activeFilters}
+          selectedCount={dashboard.selectedCount}
+          explore={dashboard.explore}
+          habitatLabel={dashboard.habitatLabel}
+          countryLabel={dashboard.countryLabel}
+          stateLabel={dashboard.stateLabel}
+          downloadSpecies={dashboard.downloadSpecies}
+        />
+        <div className="grid gap-6">
+          <TaxonomyTree
+            focus={dashboard.taxonomy.focus}
+            onSelect={(path) => dashboard.setFilter("taxon", path)}
+            speciesHref={dashboard.speciesHref}
+            filtered={dashboard.activeFilters.length > 0}
+            onDownloadTable={dashboard.downloadTable}
+            expanded={dashboard.expanded}
+            onExpandedChange={dashboard.setExpanded}
+            onLeave={dashboard.saveScroll}
+            savedScroll={dashboard.savedScroll}
+          />
+          <YearSwarm {...dashboard} />
+          <div className="grid gap-6 lg:grid-cols-2">
+            <AuthorsPanel {...dashboard} />
+            <BemWaffle {...dashboard} />
+            <StateTiles {...dashboard} />
+            <TypeCountryPanel {...dashboard} />
+            <HabitatsPanel {...dashboard} className="lg:col-span-2" />
+          </div>
+        </div>
+      </>
+    );
+  }
 
   return (
-    <>
-      <SpeciesStatisticsBar statistics={statistics} loading={loadingStatistics} />
-      <section className="container mx-auto my-10 px-4">
-        <div className="mt-10 mb-6 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-[repeat(auto-fill,280px)] gap-x-6 gap-y-3 justify-center">
-          <div className="md:col-span-full flex items-center justify-between">
-            {loading ? (
-              <Skeleton className="hidden md:block h-6 w-48" />
-            ) : (
-              <p className="hidden md:block font-semibold text-[16px] text-[#131313]">
-                {dados?.total
-                  ? `${dados.total} ${t("explore_page.result_label")}`
-                  : t("explore_page.result_label_empty")}
-              </p>
-            )}
-            <FilterModal
-              search={search}
-              bem={bem}
-              distributions={distributions}
-              conservation={conservation}
-              filterLabels={filterLabels}
-              onApply={applyFilters}
-            />
-          </div>
-          <div className="col-span-full">
-            <FilterTags
-              search={fetchedSearch}
-              bem={bem}
-              bemLabel={filterLabels.bem}
-              distributions={distributions}
-              conservation={conservation}
-              onClearSearch={handleClearInput}
-              onClearBem={() => changeBem("")}
-              onClearDistributions={() => changeDistributions([], {})}
-              onClearConservation={() => changeConservation([])}
-            />
-          </div>
-          {loading ? (
-            <Skeleton className="md:hidden col-span-full h-6 w-48" />
-          ) : (
-            <p className="md:hidden col-span-full font-semibold text-[16px] text-[#131313]">
-              {dados?.total
-                ? `${dados.total} ${t("explore_page.result_label")}`
-                : t("explore_page.result_label_empty")}
-            </p>
-          )}
-        </div>
-
-        <div className="w-full grid grid-cols-1 md:grid-cols-2 lg:grid-cols-[repeat(auto-fill,280px)] gap-6 justify-center">
-          {loading ? (
-            Array.from({ length: 8 }).map((_, i) => <SpecieCardSkeleton key={i} />)
-          ) : (
-            <>
-              {dados?.items.map((specie) => <SpecieCard key={specie.id} {...specie} />)}
-              {loadingMore &&
-                loadingMoreSkeletons.map((_, i) => (
-                  <SpecieCardSkeleton key={`loading-more-${i}`} />
-                ))}
-            </>
-          )}
-        </div>
-
-        {!loading && (
-          <>
-            {canAutoLoadMore && <div ref={loadMoreSentinelRef} className="h-12 w-full" />}
-
-            {showManualLoadMore && !loadingMore && (
-              <div className="w-full flex justify-center my-4">
-                <Button className="cursor-pointer h-[40px]" onClick={() => void loadMore("manual")}>
-                  {t("common.view_more")}
-                </Button>
-              </div>
-            )}
-          </>
-        )}
-      </section>
-    </>
+    <div className="bg-white pb-20">
+      <h1 className="sr-only">{t("header.explore")}</h1>
+      <KpiBand
+        kpis={dashboard.hasData ? dashboard.kpis : undefined}
+        loading={dashboard.isLoading}
+      />
+      <div className="container mx-auto px-4 pt-8">
+        {body}
+        <p className="mt-6 border-l-[3px] border-[#e5e5e5] pl-3 text-[13px] leading-5 text-[#737373]">
+          {t("home.dashboard.note")}
+        </p>
+      </div>
+    </div>
   );
 }

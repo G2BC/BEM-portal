@@ -152,7 +152,7 @@ export default function SpeciesRequestPage() {
       icon: "error",
       title: t("errors.occurred"),
       text: t("species_request.load_error_text"),
-    }).then(() => navigate(`/${locale}/explorar`, { replace: true }));
+    }).then(() => navigate(`/${locale}/busca`, { replace: true }));
   }, [hasSpeciesError, locale, navigate, t]);
 
   useEffect(() => {

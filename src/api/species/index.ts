@@ -15,6 +15,7 @@ import type {
   UpdateSpeciesPhotoPayload,
 } from "./types/ISpeciesPhotoManagement";
 import type { IObservationList } from "./types/IObservation";
+import type { IOccurrencePointDetail, IOccurrencePoints } from "./types/IOccurrencePoints";
 import type {
   CleanupTmpUploadsResponse,
   SpeciesChangeRequest,
@@ -47,11 +48,41 @@ export interface ISpeciesStatistics {
   brazilian_type_species: number;
 }
 
-export interface IDistributionOccurrenceStatistics {
-  [distribution: string]: {
-    occurrences_count: number;
-    classifications_count: Record<string, number>;
+export interface IDashboardSpecies {
+  scientific_name: string | null;
+  bem: string | null;
+  phylum: string | null;
+  class_name: string | null;
+  order: string | null;
+  family: string | null;
+  genus: string | null;
+  year: number | null;
+  authors: string | null;
+  type_country: string | null;
+  brazilian_type: boolean;
+  brazilian_type_synonym: boolean;
+  distributions: string[];
+  habitats: string[];
+}
+
+export interface IDashboardLookup {
+  slug: string;
+  label_pt: string;
+  label_en: string;
+}
+
+export interface IDashboardStatistics {
+  generated_at: string;
+  totals: {
+    species: number;
+    genera: number;
+    families: number;
+    brazilian_type_species: number;
+    observations: number;
   };
+  species: IDashboardSpecies[];
+  distributions: IDashboardLookup[];
+  habitats: IDashboardLookup[];
 }
 
 export const searchEspecies = async ({
@@ -92,16 +123,39 @@ export const fetchSpeciesStatistics = async (
   return resposta.data;
 };
 
-export const fetchDistributionOccurrenceStatistics = async (
+export const fetchDashboardStatistics = async (
   signal?: AbortController["signal"]
-): Promise<IDistributionOccurrenceStatistics> => {
-  const resposta: AxiosResponse<IDistributionOccurrenceStatistics> = await API.get(
-    "/species/distribution-statistics",
+): Promise<IDashboardStatistics> => {
+  const resposta: AxiosResponse<IDashboardStatistics> = await API.get(
+    "/species/dashboard-statistics",
     { signal }
   );
 
   return resposta.data;
 };
+
+export const fetchOccurrencePoints = async (
+  signal?: AbortController["signal"]
+): Promise<IOccurrencePoints> => {
+  const resposta: AxiosResponse<IOccurrencePoints> = await API.get("/species/occurrence-points", {
+    signal,
+  });
+
+  return resposta.data;
+};
+
+/** Popup details of one point; a 404 (point hidden since the list was cached) stays silent. */
+export const fetchOccurrencePointDetail = async (
+  id: number,
+  signal?: AbortController["signal"]
+): Promise<IOccurrencePointDetail> =>
+  runWithSilencedApiErrors(async () => {
+    const resposta: AxiosResponse<IOccurrencePointDetail> = await API.get(
+      `/species/occurrence-points/${id}`,
+      { signal }
+    );
+    return resposta.data;
+  });
 
 export const selectDistributions = async (signal?: AbortController["signal"]) => {
   const resposta: AxiosResponse<IDistribution[]> = await API.get("/species/options/distributions", {

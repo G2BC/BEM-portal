@@ -24,8 +24,9 @@
     },
     "header": {
       "home": "Início",
-      "distribution": "Distribuição",
+      "distribution": "Mapa de Distribuição",
       "explore": "Explorar",
+      "search": "Busca",
       "about": "Sobre",
       "publications": "Publicações",
       "collaborators": "Colaboradores",
@@ -58,14 +59,345 @@
         "description": "Explore espécies, registros e informações científicas sobre os cogumelos comestíveis do Brasil",
         "cta": "Explorar espécies",
         "secondary_cta": "Ver mapa de distribuição"
+      },
+      "dashboard": {
+        "loading": "Carregando os dados do painel…",
+        "error": "Não foi possível carregar os dados do painel.",
+        "retry": "Tentar novamente",
+        "empty": "Ainda não há espécies publicadas para exibir.",
+        "note": "As categorias BEM resumem a classificação científica de Drewinski et al. (2024). Elas não servem para identificar cogumelos na natureza nem para decidir se um cogumelo pode ser consumido.",
+        "kpis": {
+          "label": "Indicadores das espécies selecionadas",
+          "species": "Espécies",
+          "species_tip": "Espécies publicadas no BEM, exceto as venenosas (P1 e P2), dentro dos filtros ativos.",
+          "genera": "Gêneros",
+          "genera_tip": "Gêneros distintos entre as espécies selecionadas.",
+          "families": "Famílias",
+          "families_tip": "Famílias distintas entre as espécies selecionadas.",
+          "brazilian_type": "Espécies Tipo Brasileiras",
+          "brazilian_type_tip": "Espécies cujo material-tipo do nome aceito (T) ou de um sinônimo (TS) foi coletado no Brasil.",
+          "observations": "Observações",
+          "observations_tip": "Registros no Brasil de todas as espécies do painel. Este número não muda com os filtros."
+        },
+        "filters": {
+          "label": "Filtros ativos",
+          "hint": "Nenhum filtro ativo. Clique em qualquer elemento dos gráficos para filtrar.",
+          "remove": "Remover filtro:",
+          "clear": "Limpar filtros",
+          "selected_one": "{{count}} espécie selecionada",
+          "selected_other": "{{count}} espécies selecionadas",
+          "explore": "Ver na Busca",
+          "not_carried": "Não levado à Busca, que não filtra por {{list}}.",
+          "chip": {
+            "years": "Nome publicado entre {{from}} e {{to}}",
+            "author": "Autor: {{value}}",
+            "country": "País do tipo: {{value}}",
+            "bem": "Categoria: {{value}}",
+            "habitat": "Ambiente: {{value}}",
+            "state": "Estado: {{value}}"
+          },
+          "names": {
+            "taxon": "grupo acima de gênero",
+            "years": "período",
+            "author": "autor",
+            "country": "país do tipo",
+            "habitat": "ambiente"
+          }
+        },
+        "ranks": {
+          "root": "Todos os fungos",
+          "root_short": "Todos",
+          "phylum": "Filo",
+          "class": "Classe",
+          "order": "Ordem",
+          "family": "Família",
+          "genus": "Gênero",
+          "species": "Espécie"
+        },
+        "rank_count": {
+          "phylum_one": "{{count}} filo",
+          "phylum_other": "{{count}} filos",
+          "class_one": "{{count}} classe",
+          "class_other": "{{count}} classes",
+          "order_one": "{{count}} ordem",
+          "order_other": "{{count}} ordens",
+          "family_one": "{{count}} família",
+          "family_other": "{{count}} famílias",
+          "genus_one": "{{count}} gênero",
+          "genus_other": "{{count}} gêneros",
+          "species_one": "{{count}} espécie",
+          "species_other": "{{count}} espécies"
+        },
+        "unknown_taxon": "Sem informação",
+        "panel": {
+          "show_table": "Ver tabela",
+          "show_chart": "Ver gráfico",
+          "table_truncated": "Mostrando as primeiras {{shown}} de {{total}} linhas. Para a lista completa, use “Baixar” (CSV ou JSON)."
+        },
+        "taxonomy": {
+          "title": "Classificação taxonômica",
+          "description": "Cada ponto é um grupo da classificação, com tamanho proporcional ao número de espécies; as espécies aparecem na cor da categoria BEM. Clique em um grupo para abri-lo e filtrar; clique de novo para voltar. Pelo teclado: setas para navegar, seta à direita para abrir um subgrupo, Enter para filtrar. A classificação organiza nomes e não representa parentesco evolutivo.",
+          "tree_label": "Classificação taxonômica em árvore",
+          "crumbs_label": "Nível da classificação",
+          "empty": "Nenhuma espécie deste grupo com os outros filtros ativos.",
+          "share": "{{percent}} de {{group}}",
+          "more_one": "e mais {{count}}",
+          "more_other": "e mais {{count}}",
+          "category": "Categoria {{bem}}",
+          "brazilian_type": "Material-tipo do nome aceito coletado no Brasil (T)",
+          "brazilian_type_synonym": "Sinônimo com material-tipo coletado no Brasil (TS)",
+          "open_species": "Enter abre a página da espécie",
+          "table_caption": "Subgrupos de {{group}}"
+        },
+        "empty_selection": "Nenhuma espécie com essa combinação de filtros.",
+        "columns": {
+          "species": "Espécie",
+          "authors": "Autores",
+          "bem": "Categoria BEM",
+          "species_count": "Espécies",
+          "percent": "%"
+        },
+        "download": {
+          "table": "Baixar",
+          "general": "Baixar dados",
+          "csv": "CSV (planilha)",
+          "json": "JSON",
+          "scope_all": "Todas as espécies",
+          "scope_filtered": "Espécies filtradas",
+          "scope_current_all": "Tabela com todas as espécies",
+          "scope_current_filtered": "Tabela com os filtros ativos",
+          "species_title": "Espécies do BEM",
+          "fields": {
+            "scientific_name": "Nome científico",
+            "authors": "Autores",
+            "year": "Ano do nome aceito",
+            "name_type": "Nome original ou nova combinação",
+            "bem": "Categoria BEM",
+            "phylum": "Filo",
+            "class_name": "Classe",
+            "order": "Ordem",
+            "family": "Família",
+            "genus": "Gênero",
+            "type_country": "País do material-tipo",
+            "brazilian_type": "Tipo brasileiro do nome aceito (T)",
+            "brazilian_type_synonym": "Sinônimo com tipo brasileiro (TS)",
+            "states": "Estados",
+            "habitats": "Ambientes"
+          },
+          "meta": {
+            "title": "Conteúdo",
+            "source": "Fonte",
+            "source_name": "BEM — Brazilian Edible Mushrooms",
+            "exported_at": "Exportado em",
+            "data_generated_at": "Dados gerados em",
+            "filters": "Filtros aplicados",
+            "no_filters": "nenhum (todas as espécies)",
+            "total_records": "Registros",
+            "citation": "Como citar",
+            "cite_bem": "BEM — Brazilian Edible Mushrooms. Disponível em {{url}}. Acesso em {{date}}.",
+            "cite_article": "Drewinski et al. (2024). Over 400 food resources from Brazil. IMA Fungus 15:40.",
+            "license": "Licença",
+            "license_pending": "a definir pela coordenação do projeto",
+            "notes": "Observação",
+            "note_scope": "Somente espécies publicadas no BEM, exceto as venenosas (P1 e P2). Nomes populares não incluídos, pois aguardam revisão da curadoria.",
+            "note_not_safety": "As categorias BEM resumem a classificação científica de Drewinski et al. (2024). Elas não servem para identificar cogumelos na natureza nem para decidir se um cogumelo pode ser consumido."
+          }
+        },
+        "swarm": {
+          "title": "Quando cada espécie recebeu seu nome atual",
+          "description": "Cada ponto é uma espécie, no ano de publicação do nome aceito (não é o ano da descoberta). Arraste sobre o gráfico ou use os campos de ano para escolher um período; clique em um ponto para abrir a espécie.",
+          "color_by": "Colorir pontos por",
+          "modes": {
+            "bem": "Categoria BEM",
+            "type": "Material-tipo brasileiro",
+            "combination": "Nome original ou nova combinação"
+          },
+          "period": "Período",
+          "to": "a",
+          "year_from": "Ano inicial",
+          "year_to": "Ano final",
+          "apply": "Aplicar período",
+          "legend": {
+            "type_t": "Tipo do nome aceito no Brasil (T)",
+            "type_ts": "Sinônimo com tipo brasileiro (TS)",
+            "type_other": "Demais espécies",
+            "original": "Nome original",
+            "new_combination": "Nova combinação"
+          },
+          "chart_label_one": "Gráfico de pontos: {{count}} espécie pelo ano de publicação do nome aceito. A tabela traz os valores.",
+          "chart_label_other": "Gráfico de pontos: {{count}} espécies pelo ano de publicação do nome aceito. A tabela traz os valores.",
+          "outside_filters": "Fora dos filtros atuais",
+          "column_year": "Ano do nome aceito",
+          "column_type": "Tipo brasileiro",
+          "column_name_type": "Nome",
+          "without_year_one": "{{count}} espécie sem ano de publicação registrado não aparece no gráfico.",
+          "without_year_other": "{{count}} espécies sem ano de publicação registrado não aparecem no gráfico."
+        },
+        "authors": {
+          "title": "Quem publicou os nomes atuais",
+          "description": "Autores da combinação atual, citados como na base. Clique para filtrar.",
+          "column_author": "Autor da combinação atual",
+          "list_label": "Autores da combinação atual. Cada autor é um botão de filtro."
+        },
+        "bem": {
+          "title": "Espécies por categoria BEM",
+          "description": "Cada quadrado é uma espécie, na ordem BEM1 a BEM10. Selecione uma categoria na legenda para filtrar.",
+          "column_category": "Categoria",
+          "legend_label": "Categorias BEM. Cada categoria é um botão de filtro.",
+          "chart_label_one": "Gráfico de quadrados: {{count}} espécie por categoria BEM. A legenda e a tabela trazem os valores.",
+          "chart_label_other": "Gráfico de quadrados: {{count}} espécies por categoria BEM. A legenda e a tabela trazem os valores."
+        },
+        "states": {
+          "title": "Espécies por estado",
+          "description": "Número de espécies com registro em cada estado. Clique em um estado para filtrar.",
+          "column_state": "Estado",
+          "column_uf": "UF",
+          "list_label": "Mapa em quadrados dos estados. Cada estado é um botão de filtro.",
+          "selected_legend": "Estado selecionado"
+        },
+        "type_country": {
+          "title": "De onde vem o material-tipo",
+          "description": "País de coleta do material-tipo do nome. O Brasil aparece em destaque. Clique em um país para filtrar.",
+          "column_country": "País",
+          "list_label": "Países de coleta do material-tipo. Cada país é um botão de filtro.",
+          "others_one": "Outro {{count}} país",
+          "others_other": "Outros {{count}} países",
+          "no_data": "O país de coleta do material-tipo ainda não foi carregado na base.",
+          "count_t": "com material-tipo do nome aceito coletado no Brasil (T)",
+          "count_ts": "com um sinônimo de material-tipo coletado no Brasil (TS)"
+        },
+        "habitats": {
+          "title": "Ambientes de ocorrência",
+          "description": "Biomas e ambientes associados às espécies na base. Clique em um ambiente para filtrar.",
+          "column_habitat": "Ambiente",
+          "list_label": "Ambientes. Cada ambiente é um botão de filtro."
+        }
       }
     },
     "distribution_page": {
-      "instructions": "Clique em uma categoria BEM para visualizar os estados onde esses cogumelos podem ocorrer no Brasil.",
-      "error": "Não foi possível carregar as estatísticas de distribuição.",
-      "no_records": "Nenhum registro geográfico encontrado para esta categoria.",
-      "occurrences_one": "{{count}} ocorrência",
-      "occurrences_other": "{{count}} ocorrências"
+      "title": "Mapa de Distribuição",
+      "description": "Em quais estados brasileiros as espécies do BEM foram registradas, e onde estão as observações e os registros de coleções. Clique em um estado, uma categoria ou uma década: os dois mapas e os três gráficos passam a mostrar só as espécies selecionadas.",
+      "loading": "Carregando os dados do mapa…",
+      "error": "Não foi possível carregar os dados do mapa.",
+      "retry": "Tentar novamente",
+      "empty": "Ainda não há espécies publicadas para mostrar no mapa.",
+      "or": "ou",
+      "no_state": "Sem registro de estado",
+      "species_count_one": "{{value}} espécie",
+      "species_count_other": "{{value}} espécies",
+      "geometry_source": "Limites estaduais: IBGE, Malhas Territoriais.",
+      "filters": {
+        "label": "Filtros ativos",
+        "hint": "Nenhum filtro ativo. Clique em um estado, em uma categoria ou em uma década.",
+        "none": "Nenhum filtro ativo.",
+        "remove": "Remover filtro:",
+        "of_total": "de {{total}} espécies",
+        "clear": "Limpar filtros",
+        "dimension": {
+          "uf": "Estado",
+          "bem": "Categoria",
+          "decade": "Década"
+        }
+      },
+      "tip": {
+        "of_total": "de {{total}} no total",
+        "share": "{{share}} das {{base}} espécies do estado",
+        "click": "Clique para filtrar.",
+        "active": "Filtro ativo. Clique para remover."
+      },
+      "choropleth": {
+        "title": "Espécies por estado",
+        "title_share": "Participação de {{bem}} em cada estado",
+        "description": "Número de espécies com ocorrência registrada em cada estado. Uma espécie pode ocorrer em vários estados.",
+        "description_share": "Porcentagem das espécies de cada estado que são {{bem}}, considerando os outros filtros ativos.",
+        "aria": "Mapa dos estados do Brasil. Cada estado é um botão de filtro.",
+        "state_aria_share": "{{state}}: {{share}} das espécies do estado são {{bem}}.",
+        "legend": "Espécies por estado",
+        "legend_share": "Participação de {{bem}} nas espécies do estado",
+        "zero": "Nenhuma espécie",
+        "zero_share": "0% ou sem espécies",
+        "no_state_chip": "Sem registro: {{value}}",
+        "no_state_title": "Espécies do BEM sem estado de ocorrência registrado. Clique para filtrar."
+      },
+      "points": {
+        "title": "Pontos de ocorrência",
+        "description": "Observações do iNaturalist e do Mushroom Observer e registros de coleções do speciesLink e do BOLD. Os grupos se abrem ao aproximar o mapa.",
+        "sources": "Fontes",
+        "basemap": "Mapa de fundo",
+        "basemap_vector": "Contorno dos estados",
+        "basemap_osm": "OpenStreetMap",
+        "caption": "Pontos das espécies que ocorrem em {{states}}, em todo o Brasil",
+        "caption_no_state": "Pontos das espécies sem estado registrado, em todo o Brasil",
+        "no_state_short": "sem estado registrado",
+        "map_aria": "Mapa de pontos de ocorrência",
+        "attribution_ibge": "Limites estaduais: IBGE",
+        "fullscreen_enter": "Ver em tela cheia",
+        "fullscreen_exit": "Sair da tela cheia",
+        "thousands": "{{value}} mil",
+        "cluster_aria_one": "Grupo de {{value}} ponto. Aproxime para ver.",
+        "cluster_aria_other": "Grupo de {{value}} pontos. Aproxime para ver.",
+        "area_aria_one": "{{value}} registro de {{species}} em área aproximada",
+        "area_aria_other": "{{value}} registros de {{species}} em área aproximada",
+        "marker_title": "{{species}}, {{source}}",
+        "marker_title_obscured": "{{species}}, {{source}}, localização aproximada",
+        "legend_research": "iNaturalist, grau de pesquisa",
+        "legend_needs_id": "iNaturalist, aguardando identificação",
+        "legend_obscured": "Localização aproximada ({{value}})",
+        "legend_areas": "Áreas aproximadas de espécies ameaçadas ({{value}} registros)",
+        "loading": "Carregando os pontos…",
+        "error": "Não foi possível carregar os pontos de ocorrência.",
+        "empty": "Ainda não há pontos de ocorrência. Eles aparecem depois das sincronizações com as fontes.",
+        "empty_filtered": "Nenhum ponto para as espécies e fontes selecionadas.",
+        "details_loading": "Carregando detalhes…",
+        "details_error": "Detalhes indisponíveis.",
+        "table_title": "Pontos de ocorrência",
+        "note_obscured": "Localização aproximada = sim: a fonte tornou a coordenada imprecisa de propósito; não use como localidade exata.",
+        "policy": {
+          "hide_threatened": "Os pontos de espécies ameaçadas (categorias CR, EN e VU da IUCN) não são exibidos.",
+          "round": "Os pontos de espécies ameaçadas (categorias CR, EN e VU da IUCN) aparecem com localização aproximada.",
+          "clusters_only": "Espécies ameaçadas (categorias CR, EN e VU da IUCN) aparecem só como áreas aproximadas, sem pontos individuais."
+        }
+      },
+      "charts": {
+        "title": "Gráficos ligados aos mapas",
+        "description": "Os três gráficos e os dois mapas compartilham os mesmos filtros. Valores de uma mesma dimensão se somam (estado A ou B); dimensões diferentes se combinam (estado A e categoria BEM5). A barra cinza mostra o total da coleção."
+      },
+      "categories": {
+        "title": "Espécies por categoria BEM",
+        "description": "Clique em uma categoria para filtrar. Com uma categoria selecionada, o mapa mostra a participação dela em cada estado.",
+        "aria": "Categorias BEM. Cada linha é um botão de filtro."
+      },
+      "mosaic": {
+        "title": "Mosaico dos estados",
+        "description": "Um quadrado por estado, todos do mesmo tamanho, na posição aproximada do mapa. O número é o total de espécies e a barra mostra a proporção de cada categoria BEM.",
+        "aria": "Estados. Cada quadrado é um botão de filtro.",
+        "table_title": "Espécies por estado e categoria BEM"
+      },
+      "decades": {
+        "title": "Espécies descritas por década",
+        "description": "Ano de publicação válida do nome aceito. Clique em uma década para filtrar; pelo teclado, use as setas para mudar de década.",
+        "scroll_hint": "Deslize o gráfico para o lado para ver todas as décadas.",
+        "aria": "Espécies descritas por década. Cada coluna é um botão de filtro."
+      },
+      "table": {
+        "state": "Estado",
+        "uf": "UF",
+        "species": "Espécies",
+        "base": "Espécies do estado",
+        "share": "Participação de {{bem}} (%)",
+        "category": "Categoria",
+        "full": "Total na coleção",
+        "decade": "Década",
+        "id": "ID",
+        "species_name": "Espécie",
+        "lat": "Latitude",
+        "lon": "Longitude",
+        "source": "Fonte",
+        "quality": "Qualidade",
+        "obscured": "Localização aproximada",
+        "yes": "sim",
+        "no": "não"
+      }
     },
     "explore_page": {
       "input_placeholder": "Espécie",
@@ -338,7 +670,7 @@
         "source_inaturalist": "iNaturalist",
         "source_mushroom_observer": "Mushroom Observer",
         "source_specieslink": "speciesLink",
-        "source_bold": "BOLD Sistems",
+        "source_bold": "BOLD Systems",
         "observed_on": "Observado em",
         "quality_research": "Grau de pesquisa",
         "quality_needs_id": "Aguardando identificação",

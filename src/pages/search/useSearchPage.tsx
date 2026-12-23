@@ -36,7 +36,7 @@ const getExplorePerPage = (viewportWidth: number) => {
   return columns * rows;
 };
 
-export function useExplorePage() {
+export function useSearchPage() {
   const [searchParams, setSearchParams] = useSearchParams();
   const { i18n } = useTranslation();
   const lang = i18n.language;
